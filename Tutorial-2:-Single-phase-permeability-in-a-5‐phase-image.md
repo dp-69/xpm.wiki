@@ -27,13 +27,12 @@ micropores=1-3
     }  
 ```
 
-3. The next section is where we define information about the microporous phase(s). In this case there are three microporous phases and their values are 1, 2, and 3. We assign porosity and permeability in mD for each phase.
+3. The next section is where we define information about the microporous phase(s). In this case there are three microporous phases and their values are 1, 2, and 3. We assign porosity and permeability in mD for each phase. These values can either be assigned from prior knowledge or calculated from higher resolution images of the microporous phase. This workflow will be covered in detail in later tutorials. For now we will assume this data is known. 
 ```
  "darcy": [
     { "value": 1, "poro": 0.419, "perm": 9.861493},
-    { "value": 2, "poro": 0.419, "perm": 9.861493},
-    { "value": 3, "poro": 0.419, "perm": 9.861493}
-
+    { "value": 2, "poro": 0.319, "perm": 7.861493},
+    { "value": 3, "poro": 0.219, "perm": 5.861493}
   ],
 ```
 
@@ -46,10 +45,10 @@ micropores=1-3
     "max_iterations" : 19,
   },
 ```
-5. The last section is where we set the display settings, save settings, and invasion percolation settings. As we are only calculating absolute permeability we want to display pressure and turn invasion percolation and occupancy images off. Capillary pressure and relative permeability sw step are not used in single phase calculations, but are mandatory in the input file and can be ignored in this case. 
+5. The last section is where we set the display settings, save settings, and invasion percolation settings. As we are calculating absolute permeability on an image with multiple phases of microporosity we want to display either pressure or phases and turn invasion percolation and occupancy images off. Capillary pressure and relative permeability sw step are not used in single phase calculations, but are mandatory in the input file and can be ignored in this case. 
 ```
 "report" : {
-    "display" : "pressure", /* saturation | pressure | permeability | velem | phases */
+    "display" : "phases", /* saturation | pressure | permeability | velem | phases */
     "invasion_percolation" : false, /* true */
     "occupancy_images": false,
     "capillary_pressure_sw_step": 0.075, /* 0.05 */
@@ -66,6 +65,7 @@ micropores=1-3
 ```
 You should see something like this for the visualisation:
 
+<img width="1380" alt="Screenshot 2024-07-10 at 16 04 56" src="https://github.com/dp-69/xpm/assets/42167513/51914f77-c181-4fd8-a08a-18a6ffaebf02">
 
 
 As we are not running a multiphase simulation, the Pc and Kr curves will be blank.
