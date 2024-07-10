@@ -26,7 +26,7 @@ micropores=1
       "solid" : 2
     }  
 ```
-3. The second section is an optional multiplier for the macro pore space. The default is set to zero, however, there are general trends in different types of samples. See XX et al for more information on setting these. 
+3. The second section is an optional multiplier for the macro pore space as pore network extraction generally under predicts absolute permeability. The default is set to 1, however, there are general trends in different types of samples. See XX et al for more information on setting these. 
 
 ```
  "macro": {
