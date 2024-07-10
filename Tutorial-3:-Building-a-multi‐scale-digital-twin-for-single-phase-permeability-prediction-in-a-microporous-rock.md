@@ -2,5 +2,87 @@
 
 In this tutorial we will use a high resolution (fully-resolved) image of the microporous phase to calculate porosity and permeability and feed this information into a lower resolution 3-phase image of a microporous carbonate. 
 
-1. The first step is to calculate the porosity and permeability of the microporous phase using a high-resolution  image of the microporosity. 
+1. The first step is to calculate the porosity and permeability of the microporous phase using a high-resolution  image of the microporosity. Navigate to the xpm image directory /xpm/build/Release/bin/images on your system. Here we must first uncompress the images we will use in this tutorial `tar -xf Est_3phase250cubed4micron.raw.tar.gz` and `tar -xf Est_nano250cubed32nm.raw.tar.gz`. We can also view the image characteristics with `cat Est_3phase250cubed4micron.txt` and `cat Est_nano250cubed32nm.txt`. It is very important to note that in both of these images the pores (voids) are labelled with the value 0. The images are also an 8-bit raw format. These are mandatory in all xpm runs and all images must conform to this standard. Furthermore, we note that in the nano image there are only 2 unique values in the image corresponding to the values of pore and solid. In the 3 phase image there are only 3 unique values in the image corresponding to the values of pore, micro, and solid.The image must not contain any other values. 
 
+```
+cat Est_3phase250cubed4micron.txt
+Size: 250 250 250
+res 4 mum
+pore=0
+solid=2
+micropores=1
+```
+```
+cat Est_nano250cubed32nm.txt
+Size: 250 250 250
+res 0.032 mum
+pore=0
+solid=1
+```
+
+1. Navigate to the xpm directory ` cd [YOUR RELATIVE PATH]/xpm/build/Release/bin/tutorials/tutorial3` on your system. Here you will see a file called config_tutorial3_nano.json. This is the config file we will use for running the first simulation. 
+
+2. Open the config file in your favourite text editor. `vi config_tutorial3_nano.json`. The first section "image" is information about the image including where the image is located, its size, resolution, and value of the pores (voids) and solid phases. The path to the image is relative to the xpm executable. 
+```
+{
+  "image": {
+    "path" : "/images/Est_nano250cubed32nm",
+    "size" : [250, 250, 250],
+    "resolution": 32e-9,
+    "phase": {
+      "void" : 0, /* void = 0 for pnextract */
+      "solid" : 1
+    }  
+```
+
+3. The next section is where we define the solver settings. If we are running the simulation multiple times, we can choose to use the cached values and save the values to use in the future. We also set the decomposition across multiple CPUs. In this example we are using a machine that has 24 CPUs. Make sure that the product of the three numbers equals the number of CPUs on your machine! We also set a convergence tolerance and a maximum number of iterations. 
+```
+"solver" : {
+    "cache" : { "use" : true, "save" : true },
+    "decomposition": [4, 3, 2], /* the product is a number of MPI processes */
+    "tolerance" : 1e-9,
+    "max_iterations" : 19,
+  },
+```
+4. The last section is where we set the display settings, save settings, and invasion percolation settings. As we are calculating absolute permeability on an image with multiple phases of microporosity we want to display either pressure or phases and turn invasion percolation and occupancy images off. Capillary pressure and relative permeability sw step are not used in single phase calculations, but are mandatory in the input file and can be ignored in this case. 
+```
+"report" : {
+    "display" : "phases", /* saturation | pressure | permeability | velem | phases */
+    "invasion_percolation" : false, /* true */
+    "occupancy_images": false,
+    "capillary_pressure_sw_step": 0.075, /* 0.05 */
+    "relative_permeability_sw_step": 0.05 /* 0.075 */
+  }
+}
+```
+
+5. Save any changes you have made `ESC :wq`
+
+6. Navigate to the location of the xpm executable and run xpm as an administrator with the flag -G to write the output to a file. `./xpm -G /tutorials/tutorial3/config_tutorial3_nano.json`. In this case it will only run PNM extract as there is no microporous phase.
+
+```
+
+```
+7. Cat the output file to show the calculated porosity and permeability. 
+`cat results\Est_nano250cubed32nm\petrophysics_summary.json`
+
+```
+{
+  "macro_perm": [
+    0.21731038455165794,
+    0.21731033850314904
+  ],
+  "total_perm": [
+    20.141292396760246,
+    19.87278508008213
+  ],
+  "total_poro": 0.30540538028799996
+}
+```
+
+
+You should see something like this for the visualisation:
+
+
+
+As we are not running a multiphase simulation, the Pc and Kr curves will be blank.
