@@ -53,7 +53,16 @@ micropores=1
     "print_level" : 0
   },
 ```
-
-
+6. The last section is where we set the display settings, save settings, and invasion percolation settings. As we are only calculating absolute permeability we want to display pressure and turn invasion percolation and occupancy images off. 
+```
+"report" : {
+    "display" : "pressure", /* saturation | pressure | permeability | velem | phases */
+    "invasion_percolation" : false, /* true */
+    "occupancy_images": false,
+    "capillary_pressure_sw_step": 0.075, /* 0.05 */
+    "relative_permeability_sw_step": 0.05 /* 0.075 */
+  }
+}
+```
 
 
