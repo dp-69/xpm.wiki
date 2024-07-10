@@ -14,11 +14,11 @@ micropores=1
 
 1. Navigate to the xpm directory ` cd [YOUR RELATIVE PATH]/xpm/build/Release/bin/tutorials/tutorial1` on your system. Here you will see a file called config_tutorial1.json. This is the config file we will use for running this simulation. 
 
-2. Open the config file in your favourite text editor. `vi config_tutorial1.json`. The first section "image" is information about the image including where the image is located, its size, resolution, and value of the pores (voids) and solid phases. 
+2. Open the config file in your favourite text editor. `vi config_tutorial1.json`. The first section "image" is information about the image including where the image is located, its size, resolution, and value of the pores (voids) and solid phases. The path to the image is relative to the xpm executable. 
 ```
 {
   "image": {
-    "path" : "../../images/Est_3phase250cubed4micron",
+    "path" : "/images/Est_3phase250cubed4micron",
     "size" : [250, 250, 250],
     "resolution": 4e-6,
     "phase": {
@@ -64,5 +64,51 @@ micropores=1
   }
 }
 ```
+
+7. save any changes you have made `ESC :wq`
+
+8. Run xpm as an administrator. `./xpm /tutorials/tutorial1/config_tutorial1.json`. You will see that first it runs PNM extract, followed by the multi-scale permeability solver:
+```
+=========== pnextract end ===========
+
+network
+  nodes: 1,539
+  throats: 1,250
+  (connected)
+  isolated 1366 nodes
+  inlet perm: 0.217310 mD
+  outlet perm: 0.217310 mD
+  residual: 6.506e-10, iterations: 15
+
+image
+  total: 15,625,000
+  void:  1,283,635
+  solid: 4,498,372
+  darcy: 9,842,993
+  total porosity: 34.61%
+
+connectivity (isolated components)... done
+  eff. porosity: 34.51%
+  macro: 1,536
+  darcy: 9,824,793
+
+matrix
+  decompose 24 (4, 3, 2) procs... done
+  input build... done
+  input store [892 MB]... done
+  solve hypre MPI... done 18s
+  cached
+  inlet perm: 22.470335 mD
+  outlet perm: 22.130586 mD
+  residual: 2.755e-06, iterations: 19
+
+3D faces... done 0s
+```
+You should see something like this for the visualisation:
+<img width="1392" alt="Screenshot 2024-07-10 at 14 34 21" src="https://github.com/dp-69/xpm/assets/42167513/590572d9-0a25-49b3-bccb-90e4b6c88305">
+
+
+As we are not running a multiphase simulation, the Pc and Kr curves will be blank.
+
 
 
