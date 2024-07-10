@@ -61,7 +61,28 @@ micropores=1-3
 
 7. Navigate to the location of the xpm executable and run xpm as an administrator. `./xpm /tutorials/tutorial2/config_tutorial2.json`. You will see that first it runs PNM extract, followed by the multi-scale permeability solver:
 ```
+network
+  nodes: 1,539
+  throats: 1,250
+  (connected)
+  isolated 1366 nodes
+  inlet perm: 0.217310 mD
+  outlet perm: 0.217310 mD
+  residual: 6.506e-10, iterations: 15
 
+image
+  total: 15,625,000
+  void:  1,283,635
+  solid: 4,498,372
+  darcy: 9,842,993
+  total porosity: 30.54%
+
+connectivity (isolated components)... done
+  eff. porosity: 30.44%
+  macro: 1,536
+  darcy: 9,824,793
+
+3D faces... done 0s
 ```
 You should see something like this for the visualisation:
 
