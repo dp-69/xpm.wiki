@@ -53,7 +53,7 @@ micropores=1
     "print_level" : 0
   },
 ```
-6. The last section is where we set the display settings, save settings, and invasion percolation settings. As we are only calculating absolute permeability we want to display pressure and turn invasion percolation and occupancy images off. Capillary pressure and relative permeability sw step are not used in single phase calculations but are mandatory in the input file and can be ignored. 
+6. The last section is where we set the display settings, save settings, and invasion percolation settings. As we are only calculating absolute permeability we want to display pressure and turn invasion percolation and occupancy images off. Capillary pressure and relative permeability sw step are not used in single phase calculations, but are mandatory in the input file and can be ignored in this case. 
 ```
 "report" : {
     "display" : "pressure", /* saturation | pressure | permeability | velem | phases */
@@ -65,9 +65,9 @@ micropores=1
 }
 ```
 
-7. save any changes you have made `ESC :wq`
+7. Save any changes you have made `ESC :wq`
 
-8. Run xpm as an administrator. `./xpm /tutorials/tutorial1/config_tutorial1.json`. You will see that first it runs PNM extract, followed by the multi-scale permeability solver:
+8. Navigate to the location of the xpm executable and run xpm as an administrator. `./xpm /tutorials/tutorial1/config_tutorial1.json`. You will see that first it runs PNM extract, followed by the multi-scale permeability solver:
 ```
 =========== pnextract end ===========
 
