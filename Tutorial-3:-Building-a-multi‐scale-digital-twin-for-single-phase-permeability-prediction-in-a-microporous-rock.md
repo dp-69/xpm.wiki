@@ -2,7 +2,7 @@
 
 In this tutorial we will use a high resolution (fully-resolved) image of the microporous phase to calculate porosity and permeability and feed this information into a lower resolution 3-phase image of a microporous carbonate. 
 
-1. The first step is to calculate the porosity and permeability of the microporous phase using a high-resolution  image of the microporosity. Navigate to the xpm image directory /xpm/build/Release/bin/images on your system. Here we must first uncompress the images we will use in this tutorial `tar -xf Est_3phase250cubed4micron.raw.tar.gz` and `tar -xf Est_nano250cubed32nm.raw.tar.gz`. We can also view the image characteristics with `cat Est_3phase250cubed4micron.txt` and `cat Est_nano250cubed32nm.txt`. It is very important to note that in both of these images the pores (voids) are labelled with the value 0. The images are also an 8-bit raw format. These are mandatory in all xpm runs and all images must conform to this standard. Furthermore, we note that in the nano image there are only 2 unique values in the image corresponding to the values of pore and solid. In the 3 phase image there are only 3 unique values in the image corresponding to the values of pore, micro, and solid.The image must not contain any other values. 
+1. The first step is to calculate the porosity and permeability of the microporous phase using a high-resolution  image of the microporosity. Navigate to the xpm image directory /xpm/build/Release/bin/images on your system. Here we must first uncompress the images we will use in this tutorial `tar -xf Est_3phase250cubed4micron.raw.tar.gz` and `tar -xf Est_Nano.raw.tar.gz`. We can also view the image characteristics with `cat Est_3phase250cubed4micron.txt` and `cat Est_Nano.txt`. It is very important to note that in both of these images the pores (voids) are labelled with the value 0. The images are also an 8-bit raw format. These are mandatory in all xpm runs and all images must conform to this standard. Furthermore, we note that in the nano image there are only 2 unique values in the image corresponding to the values of pore and solid. In the 3 phase image there are only 3 unique values in the image corresponding to the values of pore, micro, and solid.The image must not contain any other values. 
 
 ```
 cat Est_3phase250cubed4micron.txt
@@ -13,8 +13,8 @@ solid=2
 micropores=1
 ```
 ```
-cat Est_nano250cubed32nm.txt
-Size: 250 250 250
+cat Est_Nano.txt
+Size: 191 191 192
 res 0.032 mum
 pore=0
 solid=1
@@ -26,8 +26,8 @@ solid=1
 ```
 {
   "image": {
-    "path" : "/images/Est_nano250cubed32nm",
-    "size" : [250, 250, 250],
+    "path" : "/images/Est_Nano",
+    "size" : [191, 191, 192],
     "resolution": 32e-9,
     "phase": {
       "void" : 0, /* void = 0 for pnextract */
@@ -38,16 +38,16 @@ solid=1
 3. The next section is where we define the solver settings. If we are running the simulation multiple times, we can choose to use the cached values and save the values to use in the future. We also set the decomposition across multiple CPUs. In this example we are using a machine that has 24 CPUs. Make sure that the product of the three numbers equals the number of CPUs on your machine! We also set a convergence tolerance and a maximum number of iterations. 
 ```
 "solver" : {
-    "cache" : { "use" : true, "save" : true },
+    "cache" : { "use" : false, "save" : false },
     "decomposition": [4, 3, 2], /* the product is a number of MPI processes */
     "tolerance" : 1e-9,
     "max_iterations" : 19,
   },
 ```
-4. The last section is where we set the display settings, save settings, and invasion percolation settings. As we are calculating absolute permeability on an image with multiple phases of microporosity we want to display either pressure or phases and turn invasion percolation and occupancy images off. Capillary pressure and relative permeability sw step are not used in single phase calculations, but are mandatory in the input file and can be ignored in this case. 
+4. The last section is where we set the display settings, save settings, and invasion percolation settings. As we are calculating absolute permeability on an image no microporosity we want to display pressure and turn invasion percolation and occupancy images off. Capillary pressure and relative permeability sw step are not used in single phase calculations, but are mandatory in the input file and can be ignored in this case. 
 ```
 "report" : {
-    "display" : "phases", /* saturation | pressure | permeability | velem | phases */
+    "display" : "pressure", /* saturation | pressure | permeability | velem | phases */
     "invasion_percolation" : false, /* true */
     "occupancy_images": false,
     "capillary_pressure_sw_step": 0.075, /* 0.05 */
@@ -63,22 +63,26 @@ solid=1
 ```
 
 ```
-7. Cat the output file to show the calculated porosity and permeability. 
-`cat results\Est_nano250cubed32nm\petrophysics_summary.json`
+7. Cat the output file to show the calculated porosity and permeability. The results will be displayed for both the inlet and the outlet. We can take the first value of each. 
+`cat results\Est_Nano\petrophysics_summary.json`
 
 ```
 {
   "macro_perm": [
-    0.21731038455165794,
-    0.21731033850314904
+    0.031538638991134994,
+    0.031538632603776574
   ],
   "total_perm": [
-    20.141292396760246,
-    19.87278508008213
+    0.031538642392750185,
+    0.03153863244808938
   ],
-  "total_poro": 0.30540538028799996
+  "total_poro": 0.3294871531299398
 }
 ```
+
+8. Next we can set up the simulation for the micron scale simulation using these porosity and permeability values for the microporosity. Open the config file in your favourite text editor. `vi config_tutorial3_micro.json`.
+
+
 
 
 You should see something like this for the visualisation:
