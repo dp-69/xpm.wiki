@@ -69,9 +69,10 @@ solid=1
 
 6. Navigate to the location of the xpm executable and run xpm as an administrator with the flag -G to write the output to a file. `./xpm -G /tutorials/tutorial3/config_tutorial3_nano.json`. In this case it will only run PNM extract as there is no microporous phase.
 
-```
+<img width="617" alt="Screenshot 2024-07-15 at 12 14 30" src="https://github.com/user-attachments/assets/ce470e50-f26d-464c-af0a-ab7189a7ff7e">
 
-```
+The pressure rendered in the pore-network run without the -G flag (gui enabled). 
+
 7. Cat the output file to show the calculated porosity and permeability. The results will be displayed for both the inlet and the outlet. We can take the first value of each. 
 `cat results\Est_Nano\petrophysics_summary.json`
 
