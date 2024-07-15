@@ -1,5 +1,7 @@
 In this tutorial we will consider an image of carbonate rock that is segmented into five phases: pore, solid, and 3 phases of microporosity. 
 
+<img width="523" alt="Screenshot 2024-07-15 at 12 01 32" src="https://github.com/user-attachments/assets/0838caa3-117c-452c-9170-9525c7cdfc5c">
+
 1. Navigate to the xpm image directory /xpm/build/Release/bin/images on your system. Here we must first uncompress the image we will use in this tutorial `tar -xf Est_5phase250cubed4micron.raw.tar.gz`. We can also view the image characteristics with `cat Est_5phase250cubed4micron.txt`. It is very important to note that in this image the pores (voids) are labelled with the value 0. The image is also an 8-bit raw format. These are mandatory in all xpm runs and all images must conform to this standard. Furthermore, we note that there are only 5 unique values in the image corresponding to the values of pore, 3 phases of micropore, and solid. The image must not contain any other values. 
 
 ```
