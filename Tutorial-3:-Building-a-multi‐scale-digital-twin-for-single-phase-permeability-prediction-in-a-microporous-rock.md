@@ -132,6 +132,43 @@ The pressure rendered in the pore-network run without the -G flag (gui enabled).
 }
 ```
 
+11. Save the output `ESC + :wq` and run xpm `xpm tutorials/tutorial3/config_tutorial3_micro.json`. xpm will then extract the macro network using PNM extract and then compute the total poro and perm using xpm.
+
+```
+=========== pnextract end ===========
+
+network
+  nodes: 1,539
+  throats: 1,250
+  (connected)
+  isolated 1366 nodes
+  inlet perm: 0.217310 mD
+  outlet perm: 0.217310 mD
+  residual: 6.506e-10, iterations: 15
+
+image
+  total: 15,625,000
+  void:  1,283,635
+  solid: 4,498,372
+  darcy: 9,842,993
+  total porosity: 28.94%
+
+connectivity (isolated components)... done
+  eff. porosity: 28.84%
+  macro: 1,536
+  darcy: 9,824,793
+
+matrix
+  decompose 24 (4, 3, 2) procs... done
+  input build... done
+  input store [892 MB]... done
+  solve hypre MPI... done 23s
+  inlet perm: 0.316173 mD
+  outlet perm: 0.315826 mD
+  residual: 2.528e-09, iterations: 19
+
+3D faces... done 0s
+```
 You should see something like this for the visualisation:
 
 <img width="674" alt="Screenshot 2024-07-15 at 12 24 26" src="https://github.com/user-attachments/assets/a02e4bc2-957d-4719-8a19-8383399096f5">
