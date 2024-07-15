@@ -4,11 +4,11 @@ In this tutorial we will use a high resolution (fully-resolved) image of the mic
 
 <img width="527" alt="Screenshot 2024-07-15 at 12 03 20" src="https://github.com/user-attachments/assets/8b7c87e6-4d0c-4854-8739-eb3058f4c0ef">
 
-Fully resolved microporosity of carbonate rock. 
+Fully resolved microporosity of carbonate rock at a resolution of 32nm. 
 
 <img width="486" alt="Screenshot 2024-07-15 at 12 01 04" src="https://github.com/user-attachments/assets/8a7f5961-9c08-412d-a957-ebbb0f68574e">
 
-Micron scale image of carbonate rock with under-resolved microporosity.
+Micron scale image of carbonate rock at a resolution of 4 microns with solid (white), under-resolved microporosity(grey), and pore (invisible).
 
 
 1. The first step is to calculate the porosity and permeability of the microporous phase using a high-resolution  image of the microporosity. Navigate to the xpm image directory /xpm/build/Release/bin/images on your system. Here we must first uncompress the images we will use in this tutorial `tar -xf Est_3phase250cubed4micron.raw.tar.gz` and `tar -xf Est_Nano.raw.tar.gz`. We can also view the image characteristics with `cat Est_3phase250cubed4micron.txt` and `cat Est_Nano.txt`. It is very important to note that in both of these images the pores (voids) are labelled with the value 0. The images are also an 8-bit raw format. These are mandatory in all xpm runs and all images must conform to this standard. Furthermore, we note that in the nano image there are only 2 unique values in the image corresponding to the values of pore and solid. In the 3 phase image there are only 3 unique values in the image corresponding to the values of pore, micro, and solid.The image must not contain any other values. 
