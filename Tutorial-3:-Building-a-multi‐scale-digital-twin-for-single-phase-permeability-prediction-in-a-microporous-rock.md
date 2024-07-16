@@ -29,17 +29,18 @@ solid=1
 
 1. Navigate to the xpm directory ` cd [YOUR RELATIVE PATH]/xpm/build/Release/bin/tutorials/tutorial3` on your system. Here you will see a file called config_tutorial3_nano.json. This is the config file we will use for running the first simulation. 
 
-2. Open the config file in your favourite text editor. `vi config_tutorial3_nano.json`. The first section "image" is information about the image including where the image is located, its size, resolution, and value of the pores (voids) and solid phases. The path to the image is relative to the xpm executable. 
+2. Open the config file in your favourite text editor. `vi config_tutorial3_nano.json`. The first section "image" is information about the image including where the image is located, its size, resolution, and value of the pores (voids) and solid phases. The path to the image is relative to the json config file. 
 ```json
 {
   "image": {
-    "path" : "/images/Est_Nano",
+    "path" : "../../images/Est_Nano.raw",
     "size" : [191, 191, 192],
     "resolution": 32e-9,
     "phase": {
       "void" : 0, /* void = 0 for pnextract */
-      "solid" : 1
+      "solid" : 255
     }  
+  }, 
 ```
 
 3. The next section is where we define the solver settings. If we are running the simulation multiple times, we can choose to use the cached values and save the values to use in the future. We also set the decomposition across multiple CPUs. In this example we are using a machine that has 24 CPUs. Make sure that the product of the three numbers equals the number of CPUs on your machine! We also set a convergence tolerance and a maximum number of iterations. 
@@ -65,34 +66,27 @@ solid=1
 
 5. Save any changes you have made `ESC :wq`
 
-6. Navigate to the location of the xpm executable and run xpm as an administrator with the flag -G to write the output to a file. `./xpm -G /tutorials/tutorial3/config_tutorial3_nano.json`. In this case it will only run PNM extract as there is no microporous phase.
+6. Navigate to the location of the xpm executable and run xpm as an administrator with the flag -G to write the output to a file. `./xpm -G [YOUR_RELATIVE_XPM_PATH]/tutorials/tutorial3/config_tutorial3_nano.json`. In this case it will only run PNM extract as there is no microporous phase.
 
 <img width="617" alt="Screenshot 2024-07-15 at 12 14 30" src="https://github.com/user-attachments/assets/ce470e50-f26d-464c-af0a-ab7189a7ff7e">
 
 The pressure rendered in the pore-network run without the -G flag (gui enabled). 
 
 7. Cat the output file to show the calculated porosity and permeability. The results will be displayed for both the inlet and the outlet. We can take the first value of each. 
-`cat results\Est_Nano\petrophysics_summary.json`
+`cat results\Est_Nano\phi_k_kr_pc.json`
 
 ```json
 {
-  "macro_perm": [
-    0.031538638991134994,
-    0.031538632603776574
-  ],
-  "total_perm": [
-    0.031538642392750185,
-    0.03153863244808938
-  ],
-  "total_poro": 0.3294871531299398
+  "perm": 0.031538637420419784,
+  "poro": 0.32185218843590263
 }
 ```
 
-8. Next we can set up the simulation for the micron scale simulation using these porosity and permeability values for the microporosity. Open the config file in your favourite text editor. `vi config_tutorial3_micro.json`. The first section "image" is information about the image including where the image is located, its size, resolution, and value of the pores (voids) and solid phases. The path to the image is relative to the xpm executable.
+8. Next we can set up the simulation for the micron scale simulation using these porosity and permeability values for the microporosity. Navigate to the tutorial directory and open the config file in your favourite text editor. `vi config_tutorial3_micro.json`. The first section "image" is information about the image including where the image is located, its size, resolution, and value of the pores (voids) and solid phases. The path to the image is relative to the json config file.
 ```json
 {
   "image": {
-    "path" : "images/Est_3phase250cubed4micron.raw",
+    "path" : "../../images/Est_3phase250cubed4micron.raw",
     "size" : [250, 250, 250],
     "resolution": 4e-6,
     "phase": {
@@ -101,15 +95,14 @@ The pressure rendered in the pore-network run without the -G flag (gui enabled).
     }  
   },
 ```
-9. Next we define the Darcy elements based on the nano-scale results
+9. Next we define the Darcy elements based on the nano-scale results file. 
 ```json
-"darcy": [
+  "darcy": [
     /* poro (fraction)
      * perm (mD)
      */
-    { "value": 1, "poro": 0.329, "perm": 0.0315 
+    { "value": 1, "file": "../../results/Est_Nano/phi_k_kr_pc.json" 
 	}
-],
 ```
 10. The solver and report sections remain the same as the nano simulation. 
 
@@ -130,7 +123,7 @@ The pressure rendered in the pore-network run without the -G flag (gui enabled).
 }
 ```
 
-11. Save the output `ESC + :wq` and run xpm `xpm tutorials/tutorial3/config_tutorial3_micro.json`. xpm will then extract the macro network using PNM extract and then compute the total poro and perm using xpm.
+11. Save the output `ESC + :wq` and run xpm from the xpm base directory `./xpm [YOUR_RELATIVE_XPM_PATH]/tutorials/tutorial3/config_tutorial3_micro.json`. xpm will then extract the macro network using PNM extract and then compute the total poro and perm using xpm.
 
 ```
 =========== pnextract end ===========
