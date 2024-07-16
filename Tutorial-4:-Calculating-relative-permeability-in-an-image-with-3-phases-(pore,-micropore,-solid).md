@@ -113,7 +113,7 @@ calculations to define the step between simulation points. Here they are set wit
 
 7. Save any changes you have made `ESC :wq`
 
-8. Navigate to the location of the xpm executable and run xpm as an administrator. `./xpm /tutorials/tutorial4/config_tutorial4.json`. You will see that first it runs PNM extract, followed by the multi-scale permeability solver:
+8. Navigate to the location of the xpm executable and run xpm as an administrator. `./xpm [YOUR_RELATIVE_XPM_PATH]/tutorials/tutorial4/config_tutorial4.json`. You will see that first it runs pnextract, followed by the multi-scale permeability solver:
 ```
 =========== pnextract end ===========
 
