@@ -14,7 +14,7 @@ micropores=1
 1. Navigate to the xpm directory ` cd [YOUR RELATIVE PATH]/xpm/build/Release/bin/tutorials/tutorial4` on your system. Here you will see a file called config_tutorial4.json. This is the config file we will use for running this simulation. 
 
 2. Open the config file in your favourite text editor. `vi config_tutorial4.json`. The first section "image" is information about the image including where the image is located, its size, resolution, and value of the pores (voids) and solid phases. The path to the image is relative to the xpm executable. 
-```
+```json
 {
   "image": {
     "path" : "/images/Est_3phase250cubed4micron",
@@ -27,7 +27,7 @@ micropores=1
 ```
 
 3. The next section is where we define information about the microporous phase(s). In this case there is only one microporous phase and its value is 1. Here we also assign its porosity and permeability in mD. We also define it's multiphase characteristics including its capillary pressure and relative permeability. Here we point to the drainage (pc0 & kr0) and imbibition (pc1 & kr1) capillary pressure curves that we will define in the next section. 
-```
+```json
  "darcy": [
     /* poro (fraction)
      * perm (mD)
@@ -38,7 +38,7 @@ micropores=1
 ```
 4. In the variables section is where we define the capillary pressure and relative permeability curves for each phase. They can be either in line or regular json tables as shown below. 
 
-```
+```json
 "variables": {
     "pc0" : [                                                                     // inline table
       0.001141, 1.097684e+08,
@@ -83,7 +83,7 @@ micropores=1
 ```
 
 5. The next section is where we define the solver settings. If we are running the simulation multiple times, we can choose to use the cached values and save the values to use in the future. We also set the decomposition across multiple CPUs. In this example we are using a machine that has 24 CPUs. Make sure that the product of the three numbers equals the number of CPUs on your machine! We also set a convergence tolerance and a maximum number of iterations. 
-```
+```json
 "solver" : {
     "cache" : { "use" : true, "save" : true },
     "decomposition": [4, 3, 2], /* the product is a number of MPI processes */
@@ -94,7 +94,7 @@ micropores=1
 6. The last section is where we set the display settings, save settings, and invasion percolation settings. As we are calculating relative permeability we want to display saturation and turn invasion percolation and occupancy images on. Capillary pressure and relative permeability sw step are used in multiphase 
 calculations to define the step between simulation points. Here they are set with a relatively large step for simulation speed, but these can be adjusted for a more precise solution. Capillary sw steps are less computationally expensive than relative permeability sw steps.  We can also set the maximum capillary pressure to tune the irreducible water saturation and set the contact angle anywhere between 0 and 59 degrees. Note: xpm cannot do larger contact angles in the macroporosity due to limitations in the PNM extract software on which xpm is built. This will be a target of future development.
  
-```
+```json
 "report" : {
     "display" : "pressure", /* saturation | pressure | permeability | velem | phases */
     "invasion_percolation" : on, /* true */
