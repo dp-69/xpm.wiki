@@ -15,7 +15,7 @@ micropores=1-3
 1. Navigate to the xpm directory ` cd [YOUR RELATIVE PATH]/xpm/build/Release/bin/tutorials/tutorial2` on your system. Here you will see a file called config_tutorial2.json. This is the config file we will use for running this simulation. 
 
 2. Open the config file in your favourite text editor. `vi config_tutorial2.json`. The first section "image" is information about the image including where the image is located, its size, resolution, and value of the pores (voids) and solid phases. The path to the image is relative to the xpm executable. 
-```
+```json
 {
   "image": {
     "path" : "/images/Est_5phase250cubed4micron",
@@ -28,7 +28,7 @@ micropores=1-3
 ```
 
 3. The next section is where we define information about the microporous phase(s). In this case there are three microporous phases and their values are 1, 2, and 3. We assign porosity and permeability in mD for each phase. These values can either be assigned from prior knowledge or calculated from higher resolution images of the microporous phase. This workflow will be covered in detail in later tutorials. For now we will assume this data is known. 
-```
+```json
  "darcy": [
     { "value": 1, "poro": 0.419, "perm": 9.861493},
     { "value": 2, "poro": 0.319, "perm": 7.861493},
@@ -37,7 +37,7 @@ micropores=1-3
 ```
 
 4. The next section is where we define the solver settings. If we are running the simulation multiple times, we can choose to use the cached values and save the values to use in the future. We also set the decomposition across multiple CPUs. In this example we are using a machine that has 24 CPUs. Make sure that the product of the three numbers equals the number of CPUs on your machine! We also set a convergence tolerance and a maximum number of iterations. 
-```
+```json
 "solver" : {
     "cache" : { "use" : true, "save" : true },
     "decomposition": [4, 3, 2], /* the product is a number of MPI processes */
@@ -46,7 +46,7 @@ micropores=1-3
   },
 ```
 5. The last section is where we set the display settings, save settings, and invasion percolation settings. As we are calculating absolute permeability on an image with multiple phases of microporosity we want to display either pressure or phases and turn invasion percolation and occupancy images off. Capillary pressure and relative permeability sw step are not used in single phase calculations, but are mandatory in the input file and can be ignored in this case. 
-```
+```json
 "report" : {
     "display" : "phases", /* saturation | pressure | permeability | velem | phases */
     "invasion_percolation" : false, /* true */
