@@ -187,4 +187,4 @@ done (invasion percolation)
 You should see something like this for the visualisation:
 <img width="1376" alt="Screenshot 2024-07-15 at 20 36 17" src="https://github.com/user-attachments/assets/3f1097b5-86ba-4a25-bd94-092a1d5f0959">
 
-You can extract the relative permeability and capillary pressure data by right clicking on the curves. 
+The dotted lines are the input values for the microporous data. The solid lines are the calculated relative permeability and capillary pressure. You can extract the relative permeability and capillary pressure data by right clicking on the curves. 
