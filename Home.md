@@ -7,3 +7,6 @@
 
 
 ### * [Tutorial 3: Building a multi-scale digital twin for single phase permeability prediction in a microporous sample](https://github.com/dp-69/xpm/wiki/Tutorial-3:-Building-a-multi%E2%80%90scale-digital-twin-for-single-phase-permeability-prediction-in-a-microporous-rock)
+
+
+### * [Tutorial 4: Calculating relative permeability in an image with 3 phases (pore, micropore, grain)](https://github.com/dp-69/xpm/wiki/Tutorial-4:-Calculating-relative-permeability-in-an-image-with-3-phases-(pore,-micropore,-solid))
