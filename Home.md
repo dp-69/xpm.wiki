@@ -17,4 +17,4 @@
 ### * [Tutorial 5: Building a multi-scale digital twin for relative permeability prediction in a microporous sample](https://github.com/dp-69/xpm/wiki/Tutorial-5:-Building-a-multi%E2%80%90scale-digital-twin-for-relative-permeability-prediction-in-a-microporous-rock)
 
 ## Other Information:
-### * [Definitions]()
+### * [JSON input definitions]()
