@@ -92,7 +92,7 @@ micropores=1
   },
 ```
 6. The last section is where we set the display settings, save settings, and invasion percolation settings. As we are calculating relative permeability we want to display saturation and turn invasion percolation and occupancy images on. Capillary pressure and relative permeability sw step are used in multiphase 
-calculations to define the step between simulation points. Here they are set with a relatively large step for simulation speed, but these can be adjusted for a more precise solution. We can also set the maximum capillary pressure to tune the irreducible water saturation and set the contact angle anywhere between 0 and 59 degrees. Note: xpm cannot do larger contact angles in the macroporosity due to limitations in the PNM extract software on which xpm is built. This will be a target of future development.
+calculations to define the step between simulation points. Here they are set with a relatively large step for simulation speed, but these can be adjusted for a more precise solution. Capillary sw steps are less computationally expensive than relative permeability sw steps.  We can also set the maximum capillary pressure to tune the irreducible water saturation and set the contact angle anywhere between 0 and 59 degrees. Note: xpm cannot do larger contact angles in the macroporosity due to limitations in the PNM extract software on which xpm is built. This will be a target of future development.
  
 ```
 "report" : {
