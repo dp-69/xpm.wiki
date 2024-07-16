@@ -66,7 +66,7 @@ solid=1
 
 5. Save any changes you have made `ESC :wq`
 
-6. Navigate to the location of the xpm executable and run xpm as an administrator with the flag -G to write the output to a file. `./xpm -G [YOUR_RELATIVE_XPM_PATH]/tutorials/tutorial3/config_tutorial3_nano.json`. In this case it will only run PNM extract as there is no microporous phase.
+6. Navigate to the location of the xpm executable and run xpm as an administrator with the flag -G to write the output to a file. `./xpm -G [YOUR_RELATIVE_XPM_PATH]/tutorials/tutorial3/config_tutorial3_nano.json`. In this case it will only run pnextract as there is no microporous phase.
 
 <img width="617" alt="Screenshot 2024-07-15 at 12 14 30" src="https://github.com/user-attachments/assets/ce470e50-f26d-464c-af0a-ab7189a7ff7e">
 
@@ -123,7 +123,7 @@ The pressure rendered in the pore-network run without the -G flag (gui enabled).
 }
 ```
 
-11. Save the output `ESC + :wq` and run xpm from the xpm base directory `./xpm [YOUR_RELATIVE_XPM_PATH]/tutorials/tutorial3/config_tutorial3_micro.json`. xpm will then extract the macro network using PNM extract and then compute the total poro and perm using xpm.
+11. Save the output `ESC + :wq` and run xpm from the xpm base directory `./xpm [YOUR_RELATIVE_XPM_PATH]/tutorials/tutorial3/config_tutorial3_micro.json`. xpm will then extract the macro network using pnextract and then compute the total poro and perm using xpm.
 
 ```
 =========== pnextract end ===========
