@@ -10,3 +10,7 @@
 
 
 ### * [Tutorial 4: Calculating relative permeability in an image with 3 phases (pore, micropore, grain)](https://github.com/dp-69/xpm/wiki/Tutorial-4:-Calculating-relative-permeability-in-an-image-with-3-phases-(pore,-micropore,-solid))
+
+
+
+### * [Tutorial 5: Building a multi-scale digital twin for relative permeability prediction in a microporous sample]()
