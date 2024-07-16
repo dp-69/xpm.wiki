@@ -1,5 +1,3 @@
-** Note this tutorial is a WIP
-
 In this tutorial we will use a high resolution (fully-resolved) image of the microporous phase to calculate porosity and permeability and feed this information into a lower resolution 3-phase image of a microporous carbonate. 
 
 <img width="527" alt="Screenshot 2024-07-15 at 12 03 20" src="https://github.com/user-attachments/assets/8b7c87e6-4d0c-4854-8739-eb3058f4c0ef">
