@@ -127,10 +127,10 @@ image
   void:  1,283,635
   solid: 4,498,372
   darcy: 9,842,993
-  total porosity: 34.61%
+  total porosity: 28.94%
 
 connectivity (isolated components)... done
-  eff. porosity: 34.51%
+  eff. porosity: 28.84%
   macro: 1,536
   darcy: 9,824,793
 
@@ -138,16 +138,53 @@ matrix
   decompose 24 (4, 3, 2) procs... done
   input build... done
   input store [892 MB]... done
-  solve hypre MPI... done 18s
+  solve hypre MPI... done 23s
   cached
-  inlet perm: 22.470335 mD
-  outlet perm: 22.130586 mD
-  residual: 2.755e-06, iterations: 19
+  inlet perm: 0.316244 mD
+  outlet perm: 0.315834 mD
+  residual: 2.744e-09, iterations: 19
 
 3D faces... done 0s
+
+graph... done 1s
+  9,826,330 vertices
+  29,193,802 edges
+
+full decremental connectivity... (async)
+
+ph1 | hash: fb3c506f5948b271 | store: 0 s, solve: 5 s
+ph0 | hash: d5c7af1811faf014 | store: 7 s, solve: 21 s
+ph1 | hash: 7500745b1da69e33 | store: 0 s, solve: 5 s
+ph0 | hash: 18a89d73f81ee091 | store: 9 s, solve: 22 s
+ph1 | hash: 92a65d2ca57d762a | store: 8 s, solve: 22 s
+ph0 | hash: c7f6b579e2840ffe | store: 5 s, solve: 20 s
+ph1 | hash: 794425446fd80af1 | store: 6 s, solve: 22 s
+ph0 | hash: fe866ce2b09d7a0b | store: 8 s, solve: 22 s
+ph1 | hash: 6d5d2649183727c8 | store: 8 s, solve: 22 s
+ph0 | hash: 514d8ea6148a69b0 | store: 7 s, solve: 21 s
+ph1 | hash: f083a98bdc0634d0 | store: 6 s, solve: 22 s
+ph0 | hash: c422cf0c5f62ce28 | store: 6 s, solve: 21 s
+ph1 | hash: b937796910cda7bb | store: 5 s, solve: 23 s
+ph0 | hash: 6ce9bfda7c30c7c2 | store: 8 s, solve: 23 s
+ph1 | hash: 685ef9142f6f70c5 | store: 10 s, solve: 23 s
+ph0 | hash: f6586f77bc25b48e | store: 0 s, solve: 5 s
+
+euler tour... done 4s
+
+ph0 | hash: 2e51e2811652e4ea | store: 6 s, solve: 26 s
+ph1 | hash: 302a6e48f58fe9ae | store: 6 s, solve: 22 s
+ph0 | hash: aa4ab9a631e5ec33 | store: 10 s, solve: 23 s
+ph1 | hash: bd303fb59a51049f | store: 8 s, solve: 22 s
+ph0 | hash: ab6709116f674041 | store: 8 s, solve: 23 s
+ph1 | hash: bd357dd460121fd3 | store: 8 s, solve: 24 s
+ph0 | hash: a7d89355656a1eaf | store: 6 s, solve: 23 s
+ph1 | hash: aa740a1f68047fc0 | store: 6 s, solve: 23 s
+ph0 | hash: 4019854d0665c706 | store: 7 s, solve: 25 s
+ph0 | hash: 620c33e317be5e82 | store: 6 s, solve: 26 s
+
+done (invasion percolation)
 ```
 You should see something like this for the visualisation:
-<img width="1392" alt="Screenshot 2024-07-10 at 14 34 21" src="https://github.com/dp-69/xpm/assets/42167513/590572d9-0a25-49b3-bccb-90e4b6c88305">
+<img width="1376" alt="Screenshot 2024-07-15 at 20 36 17" src="https://github.com/user-attachments/assets/3f1097b5-86ba-4a25-bd94-092a1d5f0959">
 
-
-As we are not running a multiphase simulation, the Pc and Kr curves will be blank.
+You can extract the relative permeability and capillary pressure data by right clicking on the curves. 
