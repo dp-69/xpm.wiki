@@ -1,12 +1,9 @@
 In tutorial 5 we will use three high resolution (fully-resolved) images of the microporous phases to calculate porosity and permeabilities and feed this information into a lower resolution 5-phase image of a microporous carbonate (pore, grain, & three phases of microporosity). 
 
 
+<img width="977" alt="Screenshot 2024-07-17 at 10 00 20" src="https://github.com/user-attachments/assets/d08030df-63fc-40bd-9f63-ade44817d51e">
 
-Three fully resolved images of carbonate microporosity at a resolution of 32nm. 
-
-<img width="523" alt="Screenshot 2024-07-15 at 12 01 32" src="https://github.com/user-attachments/assets/0838caa3-117c-452c-9170-9525c7cdfc5c">
-
-Micron scale image of carbonate rock at a resolution of 4 microns with solid (white), three under-resolved microporous phases (grey), and pore (invisible).
+(A-C) Three fully resolved images of carbonate microporosity at varying porosity at a resolution of 32nm. (D) Micron scale image of carbonate rock at a resolution of 4 microns with solid (white), three under-resolved microporous phases (grey), and pore (invisible).
 
 1. The first step is to calculate the porosity, permeability and relative permeability of the microporous phase using three high-resolution images of the microporosity. Navigate to the xpm image directory [YOUR_RELATIVE_PATH]/xpm/build/Release/bin/images on your system. Here we must first uncompress the images we will use in this tutorial `tar -xf Est_5phase250cubed4micron.raw.tar.gz` and `tar -xf Est_Nano.raw.tar.gz`, `tar -xf Est_Nano_Erode.raw.tar.gz`, `tar -xf Est_Nano_Dilate.raw.tar.gz`. We can also view the image characteristics with `cat Est_5phase250cubed4micron.txt` and `cat Est_Nano.txt`. It is very important to note that in all of these images the pores (voids) are labelled with the value 0. The images are also an 8-bit raw format. These are mandatory in all xpm runs and all images must conform to this standard. Furthermore, we note that in the nano images there are only 2 unique values in the image corresponding to the values of pore and solid. In the 5 phase image there are only 5 unique values in the image corresponding to the values of pore, 3 phases of micro, and solid.The image must not contain any other values. 
 
