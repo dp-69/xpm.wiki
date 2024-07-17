@@ -64,44 +64,337 @@ solid=1
 }
 ```
 
-5. Save any changes you have made `ESC :wq`
+5. Save any changes you have made `ESC :wq`. Then repeat steps 2-5 for the other two nano config files.
 
-6. Navigate to the location of the xpm executable and run xpm as an administrator with the flag -G to write the output to a file. `./xpm -G [YOUR_RELATIVE_XPM_PATH]/tutorials/tutorial3/config_tutorial3_nano.json`. In this case it will only run pnextract as there is no microporous phase.
+6. Navigate to the location of the xpm executable and run xpm as an administrator with the flag -G to write the output to a file. `./xpm -G [YOUR_RELATIVE_XPM_PATH]/tutorials/tutorial5/config_tutorial5_nano1.json`. In this case it will only run pnextract as there is no microporous phase. Repeat for the other two nano config files. 
 
 <img width="617" alt="Screenshot 2024-07-15 at 12 14 30" src="https://github.com/user-attachments/assets/ce470e50-f26d-464c-af0a-ab7189a7ff7e">
 
-The pressure rendered in the pore-network run without the -G flag (gui enabled). 
+The pressure rendered in the pore-network runs without the -G flag (gui enabled). 
 
-7. Cat the output file to show the calculated porosity and permeability. The results will be displayed for both the inlet and the outlet. We can take the first value of each. 
-`cat results\Est_Nano\phi_k_kr_pc.json`
+7. Cat the output files to show the calculated porosity, permeability, capillary pressure, and relative permeability. `cat results\Est_Nano\phi_k_kr_pc.json`. Then repeat this for the other two nano config files. 
 
 ```json
 {
+  "cap_press": [
+    [
+      [
+        0.011974885502353594,
+        64939326.28242544
+      ],
+      [
+        0.04937202407873431,
+        35589988.98555861
+      ],
+      [
+        0.09948828578931768,
+        26484290.330381755
+      ],
+      [
+        0.14949445550641005,
+        23511981.98544604
+      ],
+      [
+        0.2071507840392236,
+        22700743.458072826
+      ],
+      [
+        0.6341217911471122,
+        20299475.95182315
+      ],
+      [
+        0.6851059569780489,
+        16814899.06462291
+      ],
+      [
+        0.7490924966096708,
+        15077216.918635888
+      ],
+      [
+        0.8004618639826582,
+        13752042.627786055
+      ],
+      [
+        0.8547804824125848,
+        11873752.71886782
+      ],
+      [
+        0.9139602307205001,
+        9706749.502682341
+      ],
+      [
+        0.9705855917979371,
+        8250683.011725121
+      ],
+      [
+        0.9924104241157422,
+        4627560.14069938
+      ]
+    ],
+    [
+      [
+        0.0023073624613257153,
+        113685997.47872543
+      ],
+      [
+        0.007346980091288919,
+        63802610.0371714
+      ],
+      [
+        0.024702811585388538,
+        35618350.73035901
+      ],
+      [
+        0.07473229703968984,
+        21382992.05365249
+      ],
+      [
+        0.1248305841353744,
+        17028754.397419065
+      ],
+      [
+        0.17585930097749766,
+        14607808.107158206
+      ],
+      [
+        0.22750802841552129,
+        13086562.638962938
+      ],
+      [
+        0.27805967327273406,
+        10398055.999478841
+      ],
+      [
+        0.3316888563346167,
+        8149422.342544308
+      ],
+      [
+        0.38280262445179747,
+        6233225.741310097
+      ],
+      [
+        0.4025323593940022,
+        5345233.733758052
+      ]
+    ]
+  ],
   "perm": 0.031538637420419784,
-  "poro": 0.32185218843590263
+  "poro": 0.32185218843590263,
+  "rel_perm": [
+    [
+      [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.04937202407873431,
+          0.0003885060415477891
+        ],
+        [
+          0.09948828578931768,
+          0.0013673636188360247
+        ],
+        [
+          0.14949445550641005,
+          0.0024363978877557555
+        ],
+        [
+          0.2071507840392236,
+          0.004168838267570585
+        ],
+        [
+          0.6341217911471122,
+          0.022227239276683696
+        ],
+        [
+          0.6851059569780489,
+          0.07340747892649267
+        ],
+        [
+          0.7417446470956772,
+          0.12696887712572008
+        ],
+        [
+          0.7948561552810224,
+          0.20448530130878528
+        ],
+        [
+          0.8477976719903604,
+          0.36691162507010644
+        ],
+        [
+          0.8984562781189764,
+          0.6124181924174656
+        ],
+        [
+          0.9488211245002788,
+          0.7711618872445438
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.04937202407873431,
+          0.831531584617928
+        ],
+        [
+          0.09948828578931768,
+          0.6001178623978104
+        ],
+        [
+          0.14949445550641005,
+          0.20037357572960618
+        ],
+        [
+          0.2071507840392236,
+          0.1985843888140414
+        ],
+        [
+          0.6341217911471122,
+          0.0
+        ],
+        [
+          0.6851059569780489,
+          0.0
+        ],
+        [
+          0.7417446470956772,
+          0.0
+        ],
+        [
+          0.7948561552810224,
+          0.0
+        ],
+        [
+          0.8477976719903604,
+          0.0
+        ],
+        [
+          0.8984562781189764,
+          0.0
+        ],
+        [
+          0.9488211245002788,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ]
+    ],
+    [
+      [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.050257069016801215,
+          0.0012373748930918824
+        ],
+        [
+          0.10039905396426088,
+          0.004317217076608721
+        ],
+        [
+          0.15041244430061798,
+          0.008567328445047522
+        ],
+        [
+          0.20061510477986,
+          0.013913628179181627
+        ],
+        [
+          0.251441566131778,
+          0.023110434707482735
+        ],
+        [
+          0.3069738159986798,
+          0.033402307050487384
+        ],
+        [
+          0.36498554331379535,
+          0.03574675259550845
+        ],
+        [
+          0.4025323593940022,
+          0.036109993085899676
+        ]
+      ],
+      [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.050257069016801215,
+          0.8610032147221219
+        ],
+        [
+          0.10039905396426088,
+          0.6997165404098677
+        ],
+        [
+          0.15041244430061798,
+          0.5539211209270758
+        ],
+        [
+          0.20061510477986,
+          0.3715436384663826
+        ],
+        [
+          0.251441566131778,
+          0.0
+        ],
+        [
+          0.3069738159986798,
+          0.0
+        ],
+        [
+          0.36498554331379535,
+          0.0
+        ],
+        [
+          0.4025323593940022,
+          0.0
+        ]
+      ]
+    ]
+  ]
 }
 ```
 
-8. Next we can set up the simulation for the micron scale simulation using these porosity and permeability values for the microporosity. Navigate to the tutorial directory and open the config file in your favourite text editor. `vi config_tutorial3_micro.json`. The first section "image" is information about the image including where the image is located, its size, resolution, and value of the pores (voids) and solid phases. The path to the image is relative to the json config file.
+8. Next we can set up the simulation for the micron scale simulation using these porosity, permeability, capillary pressure, and relative permeability values for the three phases of microporosity. Navigate to the tutorial directory and open the config file in your favourite text editor. `vi config_tutorial5_micro.json`. The first section "image" is information about the image including where the image is located, its size, resolution, and value of the pores (voids) and solid phases. The path to the image is relative to the json config file.
 ```json
 {
   "image": {
-    "path" : "../../images/Est_3phase250cubed4micron.raw",
+    "path" : "../../images/Est_5phase250cubed4micron.raw",
     "size" : [250, 250, 250],
     "resolution": 4e-6,
     "phase": {
       "void" : 0, /* void = 0 for pnextract */
-      "solid" : 2
+      "solid" : 4
     }  
   },
 ```
-9. Next we define the Darcy elements based on the nano-scale results file. 
+9. Next we define the Darcy elements based on the nano-scale results file. We will use the lower porosity nano results for phase 1, the middle for phase 2, and the higher for phase 3. This assumption is based on the choices made during segmentation of this sample, where higher greyscale values correspond to lower porosity. 
 ```json
   "darcy": [
     /* poro (fraction)
      * perm (mD)
      */
-    { "value": 1, "file": "../../results/Est_Nano/phi_k_kr_pc.json" 
+    { "value": 1, "file": "../../results/Est_Nano_Erode/phi_k_kr_pc.json", 
+      "value": 2, "file": "../../results/Est_Nano/phi_k_kr_pc.json",
+      "value": 3, "file": "../../results/Est_Nano_Dilate/phi_k_kr_pc.json"
 	}
 ```
 10. The solver and report sections remain the same as the nano simulation. 
@@ -115,7 +408,7 @@ The pressure rendered in the pore-network run without the -G flag (gui enabled).
   },
   "report" : {
     "display" : "pressure", /* saturation | pressure | permeability | velem | phases */
-    "invasion_percolation" : false, /* true */
+    "invasion_percolation" : true, /* true */
     "occupancy_images": false,
     "capillary_pressure_sw_step": 0.075, /* 0.05 */
     "relative_permeability_sw_step": 0.05 /* 0.075 */
@@ -123,7 +416,7 @@ The pressure rendered in the pore-network run without the -G flag (gui enabled).
 }
 ```
 
-11. Save the output `ESC + :wq` and run xpm from the xpm base directory `./xpm [YOUR_RELATIVE_XPM_PATH]/tutorials/tutorial3/config_tutorial3_micro.json`. xpm will then extract the macro network using pnextract and then compute the total poro and perm using xpm.
+11. Save the output `ESC + :wq` and run xpm from the xpm base directory `./xpm [YOUR_RELATIVE_XPM_PATH]/tutorials/tutorial5/config_tutorial5_micro.json`. xpm will then extract the macro network using pnextract and then compute the total poro and perm using xpm.
 
 ```
 =========== pnextract end ===========
