@@ -1,5 +1,8 @@
 # JSON specification for [`xpm`](https://github.com/dp-69/xpm) input
-Paragraph indent resembles the nesting levels in the JSON configuration file.
+
+Paragraph indent resembles the nesting levels in the JSON input file.
+
+This file has been automatically generated from a machine-readable [JSON schema](https://raw.githubusercontent.com/dp-69/xpm/main/files/xpm.schema.json).
 
 ## `image` : object
 Image properties.
@@ -53,6 +56,8 @@ Array of darcy properties per under-resolved image value.
 - `file` : string<br/>
 &ensp;&ensp;&ensp;Path to an external JSON file that contains relevant darcy properties. 
 
+> Acceptable data table format is `[[x1, y1], [x2, y2], ...]` or `[x1, y1, x2, y2, ...]` where `x(i)` < `x(i+1)`.
+
 ## `solver` : object
 Linear solver properties.
 
@@ -66,7 +71,7 @@ Linear solver properties.
 &ensp;&ensp;&ensp;*default* : `true`
 
 - `decomposition` : int[3]<br/>
-&ensp;&ensp;&ensp;Volume decomposition in 3 dimensions. MPI processor count is the vector product.
+&ensp;&ensp;&ensp;Volume decomposition in 3 dimensions. MPI processor count is the product of 3 components.
 
 - `tolerance` : real<br/>
 &ensp;&ensp;&ensp;The convergence tolerance.
@@ -86,7 +91,7 @@ Reporting properties.
 &ensp;&ensp;&ensp;*default* : `true`
 
 - `occupancy_images` : bool<br/>
-&ensp;&ensp;&ensp;Write 3D image files for difference occupancies.<br/>
+&ensp;&ensp;&ensp;Write 3D image files for different occupancies.<br/>
 &ensp;&ensp;&ensp;*default* : `false`
 
 - `capillary_pressure_sw_step` : real<br/>
@@ -98,19 +103,22 @@ Reporting properties.
 &ensp;&ensp;&ensp;*default* : `0.075`
 
 # Examples
+
 ## Two-phase image
 ```json
 {
+  "$schema": "https://raw.githubusercontent.com/dp-69/xpm/main/files/xpm.schema.json",
   "image": {
     "path": "EstailladesNano-v0s255_335x335x503_0p032um.raw",
     "size": [335, 335, 503],
     "resolution": 32.0e-9,
     "phase": {
-      "void": 0,           
+      "void": 0,
       "solid": 255
     }  
   },
   "macro" : {
+    "trans_multiplier": 1,
     "contact_angle" : 59
   },
   "solver": {
