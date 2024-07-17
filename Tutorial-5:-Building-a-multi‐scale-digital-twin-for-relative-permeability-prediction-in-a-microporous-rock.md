@@ -65,9 +65,10 @@ solid=1
 
 6. Navigate to the location of the xpm executable and run xpm as an administrator with the flag -G to write the output to a file. `./xpm -G [YOUR_RELATIVE_XPM_PATH]/tutorials/tutorial5/config_tutorial5_nano1.json`. In this case it will only run pnextract as there is no microporous phase. Repeat for the other two nano config files. 
 
-<img width="617" alt="Screenshot 2024-07-15 at 12 14 30" src="https://github.com/user-attachments/assets/ce470e50-f26d-464c-af0a-ab7189a7ff7e">
+<img width="1283" alt="Screenshot 2024-07-17 at 10 53 48" src="https://github.com/user-attachments/assets/67dabd69-a3e6-4c08-bd71-f942aabb5513">
 
-The pressure rendered in the pore-network runs without the -G flag (gui enabled). 
+
+The pressure rendered in the pore-networks and the corresponding relative permeability curves run without the -G flag (gui enabled). 
 
 7. Cat the output files to show the calculated porosity, permeability, capillary pressure, and relative permeability. `cat results\Est_Nano\phi_k_kr_pc.json`. Then repeat this for the other two nano config files. 
 
