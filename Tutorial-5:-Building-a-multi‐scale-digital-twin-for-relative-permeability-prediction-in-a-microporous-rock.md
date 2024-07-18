@@ -498,3 +498,6 @@ You should see something like this for the visualisation:
 <img width="1352" alt="Screenshot 2024-07-18 at 09 07 10" src="https://github.com/user-attachments/assets/1421d9b4-4bf5-48e7-bb7f-756f59b70476">
 
 The relative permeability and capillary pressure curves can be extracted by right clicking on the graphs or rerunning with the -G flag where the results will be printed in the results directory. 
+
+![Tutorial5screenshots](https://github.com/user-attachments/assets/b7a1351a-744e-4cae-9ec7-8447f36e5ffb)
+![Tutorial5relperm](https://github.com/user-attachments/assets/ccbb816a-f1a7-441f-8112-f9e75a0c979b)
