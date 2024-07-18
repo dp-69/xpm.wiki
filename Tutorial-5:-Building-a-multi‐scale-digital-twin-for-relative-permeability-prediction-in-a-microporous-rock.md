@@ -414,11 +414,10 @@ The pressure rendered in the pore-networks and the corresponding relative permea
 }
 ```
 
-11. Save the output `ESC + :wq` and run xpm from the xpm base directory `./xpm [YOUR_RELATIVE_XPM_PATH]/tutorials/tutorial5/config_tutorial5_micro.json`. xpm will then extract the macro network using pnextract and then compute the total poro and perm using xpm.
+11. Save the output `ESC + :wq` and run xpm from the xpm base directory `./xpm [YOUR_RELATIVE_XPM_PATH]/tutorials/tutorial5/config_tutorial5_micro.json`. xpm will then extract the macro network using pnextract and then compute the total poro, perm, and rel perm using xpm.
 
 ```
 =========== pnextract end ===========
-
 network
   nodes: 1,539
   throats: 1,250
@@ -433,10 +432,10 @@ image
   void:  1,283,635
   solid: 4,498,372
   darcy: 9,842,993
-  total porosity: 28.94%
+  total porosity: 30.89%
 
 connectivity (isolated components)... done
-  eff. porosity: 28.84%
+  eff. porosity: 30.79%
   macro: 1,536
   darcy: 9,824,793
 
@@ -444,13 +443,58 @@ matrix
   decompose 24 (4, 3, 2) procs... done
   input build... done
   input store [892 MB]... done
-  solve hypre MPI... done 23s
-  inlet perm: 0.316173 mD
-  outlet perm: 0.315826 mD
-  residual: 2.528e-09, iterations: 19
+  solve hypre MPI... done 22s
+  inlet perm: 0.486410 mD
+  outlet perm: 0.484712 mD
+  residual: 1.002e-08, iterations: 19
 
 3D faces... done 0s
+
+graph... done 1s
+  9,826,330 vertices
+  29,193,802 edges
+
+full decremental connectivity... (async)
+
+ph1 | hash: b4b67a7ce349faf7 | store: 0 s, solve: 5 s
+ph0 | hash: 928ad3cf779b41bd | store: 9 s, solve: 21 s
+ph1 | hash: bbcaf1f90b615580 | store: 0 s, solve: 5 s
+ph0 | hash: c6ab6c7c47e74aa8 | store: 9 s, solve: 21 s
+ph1 | hash: eb4fef1b9e623885 | store: 0 s, solve: 5 s
+ph0 | hash: aedde2636dc95906 | store: 7 s, solve: 20 s
+ph1 | hash: e904dbcc276b44e9 | store: 3 s, solve: 15 s
+ph0 | hash: 4f9a1374595910aa | store: 7 s, solve: 20 s
+ph1 | hash: 400547f9ac8b3592 | store: 3 s, solve: 13 s
+ph0 | hash: 9c7018184df5d1b3 | store: 4 s, solve: 13 s
+ph1 | hash: 7bda050faf079d61 | store: 3 s, solve: 13 s
+ph0 | hash: 69a214e5ae6c8fc2 | store: 5 s, solve: 13 s
+ph1 | hash: fe2fad3c274a3e33 | store: 4 s, solve: 14 s
+ph0 | hash: e7acb2f15d716c64 | store: 3 s, solve: 12 s
+ph1 | hash: 23e7749f1b10a627 | store: 2 s, solve: 13 s
+ph0 | hash: 9ca423d2714ffb78 | store: 3 s, solve: 13 s
+ph1 | hash: 7c91f11e6325642b | store: 3 s, solve: 17 s
+ph0 | hash: 33b0323156ece384 | store: 2 s, solve: 13 s
+ph1 | hash: c7f3c97cb728fc78 | store: 10 s, solve: 21 s
+ph0 | hash: 4a52e0c0f622c207 | store: 3 s, solve: 11 s
+ph1 | hash: 0ca22153c1ad3c5d | store: 7 s, solve: 22 s
+ph0 | hash: 8fdd761490defdc0 | store: 2 s, solve: 11 s
+
+euler tour... done 4s
+
+ph0 | hash: a49267290c01cc11 | store: 4 s, solve: 11 s
+ph1 | hash: 28da1d25409e91d6 | store: 9 s, solve: 22 s
+ph0 | hash: c6f897bfb88b1628 | store: 3 s, solve: 11 s
+ph1 | hash: c660df0d2d32d52c | store: 3 s, solve: 15 s
+ph0 | hash: 05dbe6ed62da39e1 | store: 5 s, solve: 21 s
+ph1 | hash: 5932cf3db770fb2b | store: 0 s, solve: 6 s
+ph0 | hash: cccf4f5fafec21fc | store: 8 s, solve: 17 s
+ph1 | hash: a1fc03ab7646fb03 | store: 0 s, solve: 5 s
+ph0 | hash: f6110d8324054d53 | store: 7 s, solve: 20 s
+
+done (invasion percolation)
 ```
 You should see something like this for the visualisation:
 
-<img width="674" alt="Screenshot 2024-07-15 at 12 24 26" src="https://github.com/user-attachments/assets/a02e4bc2-957d-4719-8a19-8383399096f5">
+<img width="1352" alt="Screenshot 2024-07-18 at 09 07 10" src="https://github.com/user-attachments/assets/1421d9b4-4bf5-48e7-bb7f-756f59b70476">
+
+The relative permeability and capillary pressure curves can be extracted by right clicking on the graphs or rerunning with the -G flag where the results will be printed in the results directory. 
