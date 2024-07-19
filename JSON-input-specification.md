@@ -53,6 +53,9 @@ Array of darcy properties per under-resolved image value.
 - `rel_perm` : array[2]<br/>
 &ensp;&ensp;&ensp;Relative permeability curves (array of two data tables per flooding cycle).
 
+- `rgb` : int[3]<br/>
+&ensp;&ensp;&ensp;Color in RGB format.
+
 - `file` : string<br/>
 &ensp;&ensp;&ensp;Path to an external JSON file that contains relevant darcy properties. 
 
@@ -78,6 +81,18 @@ Linear solver properties.
 
 - `max_iterations` : int<br/>
 &ensp;&ensp;&ensp;Maximum number of iterations.
+
+- `print_level` : int<br/>
+&ensp;&ensp;&ensp;Requests automatic printing of setup and solve information.<br/>
+&ensp;&ensp;&ensp;0 : no printout<br/>
+&ensp;&ensp;&ensp;1 : print setup information<br/>
+&ensp;&ensp;&ensp;2 : print solve information<br/>
+&ensp;&ensp;&ensp;3 : print both setup and solve information<br/>
+&ensp;&ensp;&ensp;*default* : `0`
+
+- `aggressive_number_of_levels` : int<br/>
+&ensp;&ensp;&ensp;Defines the number of levels of aggressive coarsening.<br/>
+&ensp;&ensp;&ensp;*default* : `0`
 
 ## `report` : object
 Reporting properties.
