@@ -105,7 +105,7 @@ Reporting properties.
 
 - `invasion_percolation` : bool<br/>
 &ensp;&ensp;&ensp;Simulate invasion percolation.<br/>
-&ensp;&ensp;&ensp;*default* : `true`
+&ensp;&ensp;&ensp;*default* : `false`
 
 - `occupancy_images` : bool<br/>
 &ensp;&ensp;&ensp;Write 3D image files for different occupancies.<br/>
