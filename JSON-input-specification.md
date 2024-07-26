@@ -68,19 +68,21 @@ Linear solver properties.
 &ensp;&ensp;&ensp;Caching of pressure solutions.
 
   - `use` : bool<br/>
-&ensp;&ensp;&ensp;*default* : `true`
+&ensp;&ensp;&ensp;*default* : `false`
 
   - `save` : bool<br/>
-&ensp;&ensp;&ensp;*default* : `true`
+&ensp;&ensp;&ensp;*default* : `false`
 
 - `decomposition` : int[3]<br/>
 &ensp;&ensp;&ensp;Volume decomposition in 3 dimensions. MPI processor count is the product of 3 components.
 
 - `tolerance` : real<br/>
-&ensp;&ensp;&ensp;The convergence tolerance.
+&ensp;&ensp;&ensp;The convergence tolerance.<br/>
+&ensp;&ensp;&ensp;*default* : `1.00e-6`
 
 - `max_iterations` : int<br/>
-&ensp;&ensp;&ensp;Maximum number of iterations.
+&ensp;&ensp;&ensp;Maximum number of iterations.<br/>
+&ensp;&ensp;&ensp;*default* : `100`
 
 - `print_level` : int<br/>
 &ensp;&ensp;&ensp;Requests automatic printing of setup and solve information.<br/>
@@ -99,7 +101,7 @@ Reporting properties.
 
 - `display` : string<br/>
 &ensp;&ensp;&ensp;Display property of the 3D view.<br/>
-&ensp;&ensp;&ensp;*values* : `"pressure"` | `"saturation"` | `"permeability"` | `"phase"` | `"velem"`
+&ensp;&ensp;&ensp;*values* : `"pressure"` | `"saturation"` | `"permeability"` | `"phase"` | `"velem"` | `"decomposition"`
 
 - `invasion_percolation` : bool<br/>
 &ensp;&ensp;&ensp;Simulate invasion percolation.<br/>
