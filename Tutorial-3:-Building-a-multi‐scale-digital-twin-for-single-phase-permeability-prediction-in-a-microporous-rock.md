@@ -1,11 +1,11 @@
-In this tutorial we will use a high resolution (fully-resolved) image of the microporous phase to calculate porosity and permeability and feed this information into a lower resolution 3-phase image of a microporous carbonate. 
+In this tutorial we will use a high resolution (fully-resolved) image of the microporous phase to calculate porosity and permeability and feed this information into a lower resolution 3-phase image of a microporous carbonate to calculate absolute permeability. 
 
 
 <img width="936" alt="Screenshot 2024-07-17 at 09 04 33" src="https://github.com/user-attachments/assets/9d1efcb2-420a-45f8-ac74-c8caac9b8265">
 
 (A) Fully resolved microporosity of carbonate rock at a resolution of 32nm. (B) Micron scale image of carbonate rock at a resolution of 4 microns with solid (white), under-resolved microporosity(grey), and pore (invisible).
 
-1. The first step is to calculate the porosity and permeability of the microporous phase using a high-resolution  image of the microporosity. Navigate to the xpm image directory /xpm/build/Release/bin/images on your system. Here we must first uncompress the images we will use in this tutorial `tar -xf Est_3phase250cubed4micron.raw.tar.gz` and `tar -xf Est_Nano.raw.tar.gz`. We can also view the image characteristics with `cat Est_3phase250cubed4micron.txt` and `cat Est_Nano.txt`. It is very important to note that in both of these images the pores (voids) are labelled with the value 0. The images are also an 8-bit raw format. These are mandatory in all xpm runs and all images must conform to this standard. Furthermore, we note that in the nano image there are only 2 unique values in the image corresponding to the values of pore and solid. In the 3 phase image there are only 3 unique values in the image corresponding to the values of pore, micro, and solid.The image must not contain any other values. 
+1. The first step is to calculate the porosity and permeability of the microporous phase using a high-resolution  image of the microporosity. Navigate to the xpm image directory /xpm/build/Release/bin/images on your system. Here we must first uncompress the images we will use in this tutorial `tar -xf Est_3phase250cubed4micron.tar.gz` and `tar -xf Est_Nano.raw.tar.gz`. We can also view the image characteristics with `cat Est_3phase250cubed4micron.txt` and `cat Est_Nano.txt` in linux or the `type` command if using windows. It is very important to note that in both of these images the pores (voids) are labelled with the value 0. The images are also an 8-bit raw format. These are mandatory in all xpm runs and all images must conform to this standard. Furthermore, we note that in the nano image there are only 2 unique values in the image corresponding to the values of pore and solid. In the 3 phase image there are only 3 unique values in the image corresponding to the values of pore, micro, and solid.The image must not contain any other values. 
 
 ```
 cat Est_3phase250cubed4micron.txt
@@ -42,38 +42,30 @@ solid=1
 3. The next section is where we define the solver settings. If we are running the simulation multiple times, we can choose to use the cached values and save the values to use in the future. We also set the decomposition across multiple CPUs. In this example we are using a machine that has 24 CPUs. Make sure that the product of the three numbers equals the number of CPUs on your machine! We also set a convergence tolerance and a maximum number of iterations. 
 ```json
 "solver" : {
-    "cache" : { "use" : false, "save" : false },
-    "decomposition": [4, 3, 2], /* the product is a number of MPI processes */
-    "tolerance" : 1e-9,
-    "max_iterations" : 19,
+    "decomposition": [4, 3, 2]
   },
 ```
 4. The last section is where we set the display settings, save settings, and invasion percolation settings. As we are calculating absolute permeability on an image no microporosity we want to display pressure and turn invasion percolation and occupancy images off. Capillary pressure and relative permeability sw step are not used in single phase calculations, but are mandatory in the input file and can be ignored in this case. 
 ```json
 "report" : {
-    "display" : "pressure", /* saturation | pressure | permeability | velem | phases */
-    "invasion_percolation" : false, /* true */
-    "occupancy_images": false,
-    "capillary_pressure_sw_step": 0.075, /* 0.05 */
-    "relative_permeability_sw_step": 0.05 /* 0.075 */
+    "display" : "pressure"
   }
 }
 ```
 
 5. Save any changes you have made `ESC :wq`
 
-6. Navigate to the location of the xpm executable and run xpm as an administrator with the flag -G to write the output to a file. `./xpm -G [YOUR_RELATIVE_XPM_PATH]/tutorials/tutorial3/config_tutorial3_nano.json`. In this case it will only run pnextract as there is no microporous phase.
+6. Navigate to the location of the xpm executable and run xpm as an administrator with the flag -G to write the output to a file. `./xpm -G tutorials/tutorial3/config_tutorial3_nano.json`. In this case it will only run pnextract as there is no microporous phase.
 
 <img width="617" alt="Screenshot 2024-07-15 at 12 14 30" src="https://github.com/user-attachments/assets/ce470e50-f26d-464c-af0a-ab7189a7ff7e">
 
 The pressure rendered in the pore-network run without the -G flag (gui enabled). 
 
-7. Cat the output file to show the calculated porosity and permeability. The results will be displayed for both the inlet and the outlet. We can take the first value of each. 
-`cat results\Est_Nano\phi_k_kr_pc.json`
+7. Display the output file to show the calculated porosity and permeability. The results will be displayed for both the inlet and the outlet. We can take the first value of each. `cat results\Est_Nano\phi_k_kr_pc.json`
 
 ```json
 {
-  "perm": 0.031538637420419784,
+  "perm": 0.03155638864193473,
   "poro": 0.32185218843590263
 }
 ```
@@ -86,7 +78,7 @@ The pressure rendered in the pore-network run without the -G flag (gui enabled).
     "size" : [250, 250, 250],
     "resolution": 4e-6,
     "phase": {
-      "void" : 0, /* void = 0 for pnextract */
+      "void" : 0, 
       "solid" : 2
     }  
   },
@@ -94,9 +86,6 @@ The pressure rendered in the pore-network run without the -G flag (gui enabled).
 9. Next we define the Darcy elements based on the nano-scale results file. 
 ```json
   "darcy": [
-    /* poro (fraction)
-     * perm (mD)
-     */
     { "value": 1, "file": "../../results/Est_Nano/phi_k_kr_pc.json" 
 	}
 ```
@@ -104,22 +93,15 @@ The pressure rendered in the pore-network run without the -G flag (gui enabled).
 
 ```json
  "solver" : {
-    "cache" : { "use" : false, "save" : false },
-    "decomposition": [4, 3, 2], /* the product is a number of MPI processes */
-    "tolerance" : 1e-9,
-    "max_iterations" : 19
+    "decomposition": [4, 3, 2]
   },
   "report" : {
-    "display" : "pressure", /* saturation | pressure | permeability | velem | phases */
-    "invasion_percolation" : false, /* true */
-    "occupancy_images": false,
-    "capillary_pressure_sw_step": 0.075, /* 0.05 */
-    "relative_permeability_sw_step": 0.05 /* 0.075 */
+    "display" : "pressure"
   }
 }
 ```
 
-11. Save the output `ESC + :wq` and run xpm from the xpm base directory `./xpm [YOUR_RELATIVE_XPM_PATH]/tutorials/tutorial3/config_tutorial3_micro.json`. xpm will then extract the macro network using pnextract and then compute the total poro and perm using xpm.
+11. Save the output `ESC + :wq` and run xpm from the xpm base directory `./xpm tutorials/tutorial3/config_tutorial3_micro.json`. xpm will then extract the macro network using pnextract and then compute the total poro and perm using xpm.
 
 ```
 =========== pnextract end ===========
@@ -129,30 +111,30 @@ network
   throats: 1,250
   (connected)
   isolated 1366 nodes
-  inlet perm: 0.217310 mD
+  inlet perm: 0.217393 mD
   outlet perm: 0.217310 mD
-  residual: 6.506e-10, iterations: 15
+  residual: 4.126e-07, iterations: 9
 
 image
   total: 15,625,000
   void:  1,283,635
   solid: 4,498,372
   darcy: 9,842,993
-  total porosity: 28.94%
+  total porosity: 28.49%
 
 connectivity (isolated components)... done
-  eff. porosity: 28.84%
+  eff. porosity: 28.39%
   macro: 1,536
   darcy: 9,824,793
 
 matrix
   decompose 24 (4, 3, 2) procs... done
-  input build... done
+  input build [32-bit]... done
   input store [892 MB]... done
-  solve hypre MPI... done 23s
-  inlet perm: 0.316173 mD
-  outlet perm: 0.315826 mD
-  residual: 2.528e-09, iterations: 19
+  solve hypre MPI... done 17s
+  inlet perm: 0.356293 mD
+  outlet perm: 0.316984 mD
+  residual: 5.433e-07, iterations: 8
 
 3D faces... done 0s
 ```
