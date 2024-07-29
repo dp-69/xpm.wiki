@@ -62,7 +62,7 @@ solid=1
 
 5. Save any changes you have made `ESC :wq`. Then repeat steps 2-5 for the other two nano config files.
 
-6. Navigate to the location of the xpm executable and run xpm as an administrator with the flag -G to write the output to a file. `./xpm -G [YOUR_RELATIVE_XPM_PATH]/tutorials/tutorial5/config_tutorial5_nano1.json`. In this case it will only run pnextract as there is no microporous phase. Repeat for the other two nano config files. 
+6. Navigate to the location of the xpm executable and run xpm as an administrator with the flag -G to write the output to a file. `./xpm -G tutorials/tutorial5/config_tutorial5_nano1.json`. In this case it will only run pnextract as there is no microporous phase. Repeat for the other two nano config files. 
 
 <img width="1283" alt="Screenshot 2024-07-17 at 10 53 48" src="https://github.com/user-attachments/assets/67dabd69-a3e6-4c08-bd71-f942aabb5513">
 
