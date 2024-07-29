@@ -34,23 +34,16 @@ micropores=1
   ],
 ```
 
-4. The next section is where we define the solver settings. If we are running the simulation multiple times, we can choose to use the cached values and save the values to use in the future. We also set the decomposition across multiple CPUs. In this example we are using a machine that has 24 CPUs. Make sure that the product of the three numbers equals the number of CPUs on your machine! We also set a convergence tolerance and a maximum number of iterations. 
+4. The next section is where we define the solver settings. If we are running the simulation multiple times, we can choose to use the cached values and save the values to use in the future. We also set the decomposition across multiple CPUs. In this example we are using a machine that has 24 CPUs. Make sure that the product of the three numbers equals the number of CPUs on your machine! 
 ```json
 "solver" : {
-    "cache" : { "use" : false, "save" : false },
-    "decomposition": [4, 3, 2], 
-    "tolerance" : 1e-9,
-    "max_iterations" : 19
+    "decomposition": [4, 3, 2]
   },
 ```
 5. The last section is where we set the display settings, save settings, and invasion percolation settings. As we are only calculating absolute permeability we want to display pressure and turn invasion percolation and occupancy images off. Capillary pressure and relative permeability sw step are not used in single phase calculations, but are mandatory in the input file and can be ignored in this case. 
 ```json
 "report" : {
-    "display" : "pressure", 
-    "invasion_percolation" : false, 
-    "occupancy_images": false,
-    "capillary_pressure_sw_step": 0.075, 
-    "relative_permeability_sw_step": 0.05 
+    "display" : "pressure"
   }
 }
 ```
