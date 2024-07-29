@@ -387,8 +387,8 @@ The pressure rendered in the pore-networks and the corresponding relative permea
 ```json
   "darcy": [
     { "value": 1, "file": "../../results/Est_Nano_Erode/phi_k_kr_pc.json"},
-	{"value": 2, "file": "../../results/Est_Nano/phi_k_kr_pc.json"},
-	{"value": 3, "file": "../../results/Est_Nano_Dilate/phi_k_kr_pc.json"}
+    {"value": 2, "file": "../../results/Est_Nano/phi_k_kr_pc.json"},
+    {"value": 3, "file": "../../results/Est_Nano_Dilate/phi_k_kr_pc.json"}
 ],
 ```
 10. The solver and report sections remain the same as the nano simulation. 
@@ -403,7 +403,7 @@ The pressure rendered in the pore-networks and the corresponding relative permea
     "invasion_percolation" : true,
     "capillary_pressure_sw_step": 0.075, 
     "relative_permeability_sw_step": 0.05,
-	"max_capillary_pressure" : 1e7
+    "max_capillary_pressure" : 1e7
   }
 }
 ```
