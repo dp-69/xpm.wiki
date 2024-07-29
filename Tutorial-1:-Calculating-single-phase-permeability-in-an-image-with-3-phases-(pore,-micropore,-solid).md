@@ -13,7 +13,7 @@ micropores=1
 
 1. Navigate to the xpm directory ` cd [YOUR RELATIVE PATH]/xpm/build/Release/bin/tutorials/tutorial1` on your system. Here you will see a file called config_tutorial1.json. This is the config file we will use for running this simulation. 
 
-2. Open the config file in your favourite text editor. `vi config_tutorial1.json` in linux or `notepad config_tutorial1.json` in windows. The first section "image" is information about the image including where the image is located, its size, resolution, and value of the pores (voids) and solid phases. The path to the image is relative to the xpm executable. 
+2. Open the config file in your favourite text editor. `vi config_tutorial1.json` in linux or `notepad config_tutorial1.json` in windows. The first section "image" is information about the image including where the image is located, its size, resolution, and value of the pores (voids) and solid phases. The path to the image is relative to the json config file. 
 ```json
 {
   "image": {
@@ -49,18 +49,17 @@ micropores=1
 
 6. Save any changes you have made `ESC :wq` in linux or just save and quit in notepad. 
 
-7. Navigate to the location of the xpm executable and run xpm as an administrator. `./xpm /tutorials/tutorial1/config_tutorial1.json` in linux or `xpm.exe /tutorials/tutorial1/config_tutorial1.json` in windows. You will see that first it runs PNM extract, followed by the multi-scale permeability solver:
+7. Navigate to the location of the xpm executable and run xpm as an administrator. `./xpm tutorials/tutorial1/config_tutorial1.json` in linux or `xpm tutorials/tutorial1/config_tutorial1.json` in windows. You will see that first it runs PNM extract, followed by the multi-scale permeability solver:
 ```
 =========== pnextract end ===========
-
 network
   nodes: 1,539
   throats: 1,250
   (connected)
   isolated 1366 nodes
-  inlet perm: 0.217310 mD
+  inlet perm: 0.217393 mD
   outlet perm: 0.217310 mD
-  residual: 6.506e-10, iterations: 15
+  residual: 4.126e-07, iterations: 9
 
 image
   total: 15,625,000
@@ -76,13 +75,12 @@ connectivity (isolated components)... done
 
 matrix
   decompose 24 (4, 3, 2) procs... done
-  input build... done
+  input build [32-bit]... done
   input store [892 MB]... done
-  solve hypre MPI... done 18s
-  cached
-  inlet perm: 22.470335 mD
-  outlet perm: 22.130586 mD
-  residual: 2.755e-06, iterations: 19
+  solve hypre MPI... done 25s
+  inlet perm: 22.086823 mD
+  outlet perm: 22.053229 mD
+  residual: 9.405e-07, iterations: 27
 
 3D faces... done 0s
 ```
