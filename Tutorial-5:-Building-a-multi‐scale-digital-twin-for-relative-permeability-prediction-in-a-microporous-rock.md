@@ -386,7 +386,7 @@ The pressure rendered in the pore-networks and the corresponding relative permea
 9. Next we define the Darcy elements based on the nano-scale results file. We will use the lower porosity nano results for phase 1, the middle for phase 2, and the higher for phase 3. This assumption is based on the choices made during segmentation of this sample, where higher greyscale values correspond to lower porosity. 
 ```json
   "darcy": [
-    { "value": 1, "file": "../../results/Est_Nano_Erode/phi_k_kr_pc.json"},
+    {"value": 1, "file": "../../results/Est_Nano_Erode/phi_k_kr_pc.json"},
     {"value": 2, "file": "../../results/Est_Nano/phi_k_kr_pc.json"},
     {"value": 3, "file": "../../results/Est_Nano_Dilate/phi_k_kr_pc.json"}
 ],
@@ -408,7 +408,7 @@ The pressure rendered in the pore-networks and the corresponding relative permea
 }
 ```
 
-11. Save the output `ESC + :wq` and run xpm from the xpm base directory `./xpm [YOUR_RELATIVE_XPM_PATH]/tutorials/tutorial5/config_tutorial5_micro.json`. xpm will then extract the macro network using pnextract and then compute the total poro, perm, and rel perm using xpm.
+11. Save the output `ESC + :wq` and run xpm from the xpm base directory `./xpm tutorials/tutorial5/config_tutorial5_micro.json`. xpm will then extract the macro network using pnextract and then compute the total poro, perm, and rel perm using xpm.
 
 ```
 =========== pnextract end ===========
