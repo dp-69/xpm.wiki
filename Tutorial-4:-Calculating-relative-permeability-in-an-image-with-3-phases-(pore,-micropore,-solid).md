@@ -1,7 +1,7 @@
 In Tutorial 4 we show how to run xpm in multi phase mode to calculate relative permeability on an image with 3 phases (pore, micropore, and solid). 
 <img width="486" alt="Screenshot 2024-07-15 at 12 01 04" src="https://github.com/user-attachments/assets/e8694cbd-0e0e-4cb5-a618-7b4a046122ce">
 
-1. Navigate to the xpm image directory [YOUR_RELATIVE_PATH]/xpm/build/Release/bin/images on your system. Here we must first uncompress the image we will use in this tutorial `tar -xf Est_3phase250cubed4micron.raw.tar.gz`. We can also view the image characteristics with `cat Est_3phase250cubed4micron.txt`. It is very important to note that in this image the pores (voids) are labelled with the value 0. The image is also an 8-bit raw format. These are mandatory in all xpm runs and all images must conform to this standard. Furthermore, we note that there are only 3 unique values in the image corresponding to the values of pore, micropore, and solid. The image must not contain any other values. 
+1. Navigate to the xpm image directory [YOUR_RELATIVE_PATH]/xpm/build/Release/bin/images on your system. Here we must first uncompress the image we will use in this tutorial `tar -xf Est_3phase250cubed4micron.tar.gz`. We can also view the image characteristics with `cat Est_3phase250cubed4micron.txt`. It is very important to note that in this image the pores (voids) are labelled with the value 0. The image is also an 8-bit raw format. These are mandatory in all xpm runs and all images must conform to this standard. Furthermore, we note that there are only 3 unique values in the image corresponding to the values of pore, micropore, and solid. The image must not contain any other values. 
 
 ```
 Size: 250 250 250
@@ -22,7 +22,7 @@ micropores=1
     "size" : [250, 250, 250],
     "resolution": 4e-6,
     "phase": {
-      "void" : 0, /* void = 0 for pnextract */
+      "void" : 0, 
       "solid" : 2
     }  
   },
@@ -31,9 +31,6 @@ micropores=1
 3. The next section is where we define information about the microporous phase(s). In this case there is only one microporous phase and its value is 1. Here we also assign its porosity and permeability in mD. We also define it's multiphase characteristics including its capillary pressure and relative permeability. Here we point to the drainage (pc0 & kr0) and imbibition (pc1 & kr1) capillary pressure curves that we will define in the next section. 
 ```json
  "darcy": [
-    /* poro (fraction)
-     * perm (mD)
-     */
     { "value": 1, "poro": 0.329, "perm": 0.0315, "cap_press": ["pc0", "pc1"], "rel_perm": ["kr0", "kr1"]
 	}
 ],
@@ -42,7 +39,7 @@ micropores=1
 
 ```json
 "variables": {
-    "pc0" : [                                                                     // inline table
+    "pc0" : [                                                                     
       0.001141, 1.097684e+08,
       0.001318, 9.976737e+07,
       0.001580, 8.917102e+07,
@@ -90,30 +87,26 @@ micropores=1
     "contact_angle" : 59
   },
 "solver" : {
-    "cache" : { "use" : true, "save" : true },
-    "decomposition": [4, 3, 2], /* the product is a number of MPI processes */
-    "tolerance" : 1e-9,
-    "max_iterations" : 19
+    "decomposition": [4, 3, 2], 
   },
 ```
-6. The last section is where we set the display settings, save settings, and invasion percolation settings. As we are calculating relative permeability we want to display saturation and turn invasion percolation and occupancy images on. Capillary pressure and relative permeability sw step are used in multiphase 
+6. The last section is where we set the display and invasion percolation settings. As we are calculating relative permeability we want to display saturation and turn invasion percolation and occupancy images on. Capillary pressure and relative permeability sw step are used in multiphase 
 calculations to define the step between simulation points. Here they are set with a relatively large step for simulation speed, but these can be adjusted for a more precise solution. Capillary sw steps are less computationally expensive than relative permeability sw steps.  
  
 ```json
 "report" : {
-    "display" : "pressure", /* saturation | pressure | permeability | velem | phases */
-    "invasion_percolation" : on, /* true */
-    "occupancy_images": false,
-    "capillary_pressure_sw_step": 0.075, /* 0.05 */
-    "relative_permeability_sw_step": 0.05, /* 0.075 */
-    "max_capillary_pressure" : 1e7,
+    "display" : "pressure", 
+    "invasion_percolation" : on, 
+    "capillary_pressure_sw_step": 0.075,
+    "relative_permeability_sw_step": 0.05, 
+    "max_capillary_pressure" : 1e7
   }
 }
 ```
 
 7. Save any changes you have made `ESC :wq`
 
-8. Navigate to the location of the xpm executable and run xpm as an administrator. `./xpm [YOUR_RELATIVE_XPM_PATH]/tutorials/tutorial4/config_tutorial4.json`. You will see that first it runs pnextract, followed by the multi-scale permeability solver:
+8. Navigate to the location of the xpm executable and run xpm as an administrator. `./xpm tutorials/tutorial4/config_tutorial4.json`. You will see that first it runs pnextract, followed by the multi-scale permeability solver:
 ```
 =========== pnextract end ===========
 
