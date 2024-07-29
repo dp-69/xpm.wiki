@@ -81,7 +81,7 @@ micropores=1
   },
 ```
 
-5. The next section is where we define the contact angle and solver settings. We can set the maximum capillary pressure to tune the irreducible water saturation and set the contact angle anywhere between 0 and 59 degrees. Note: xpm cannot do larger contact angles in the macroporosity due to limitations in the PNM extract software on which xpm is built. This will be a target of future development. If we are running the simulation multiple times, we can choose to use the cached values and save the values to use in the future. We also set the decomposition across multiple CPUs. In this example we are using a machine that has 24 CPUs. Make sure that the product of the three numbers equals the number of CPUs on your machine! We also set a convergence tolerance and a maximum number of iterations. 
+5. The next section is where we define the contact angle and solver settings. We can set the maximum capillary pressure to tune the irreducible water saturation and set the contact angle anywhere between 0 and 59 degrees. Note: xpm cannot do larger contact angles in the macroporosity due to limitations in the PNM extract software on which xpm is built. This will be a target of future development. If we are running the simulation multiple times, we can choose to use the cached values and save the values to use in the future. We also set the decomposition across multiple CPUs. In this example we are using a machine that has 24 CPUs. Make sure that the product of the three numbers equals the number of CPUs on your machine! 
 ```json
 "macro" : {
     "contact_angle" : 59
