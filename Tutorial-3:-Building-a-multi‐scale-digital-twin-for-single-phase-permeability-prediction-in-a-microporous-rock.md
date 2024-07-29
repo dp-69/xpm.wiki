@@ -33,7 +33,7 @@ solid=1
     "size" : [191, 191, 192],
     "resolution": 32e-9,
     "phase": {
-      "void" : 0, /* void = 0 for pnextract */
+      "void" : 0,
       "solid" : 255
     }  
   }, 
