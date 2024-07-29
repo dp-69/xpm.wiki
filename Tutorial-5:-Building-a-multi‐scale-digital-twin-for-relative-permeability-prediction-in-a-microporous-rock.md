@@ -1,4 +1,4 @@
-In tutorial 5 we will use three high resolution (fully-resolved) images of the microporous phases to calculate porosity and permeabilities and feed this information into a lower resolution 5-phase image of a microporous carbonate (pore, grain, & three phases of microporosity). 
+In tutorial 5 we will use three high resolution (fully-resolved) images of the microporous phases to calculate porosity and permeabilities and feed this information into a lower resolution 5-phase image of a microporous carbonate (pore, grain, & three phases of microporosity) to calculate the relative permeability of a microporous carbonate. 
 
 
 <img width="977" alt="Screenshot 2024-07-17 at 10 00 20" src="https://github.com/user-attachments/assets/d08030df-63fc-40bd-9f63-ade44817d51e">
