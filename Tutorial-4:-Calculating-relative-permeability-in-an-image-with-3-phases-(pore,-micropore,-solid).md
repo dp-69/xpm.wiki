@@ -96,7 +96,7 @@ calculations to define the step between simulation points. Here they are set wit
 ```json
 "report" : {
     "display" : "pressure", 
-    "invasion_percolation" : on, 
+    "invasion_percolation" : true, 
     "capillary_pressure_sw_step": 0.075,
     "relative_permeability_sw_step": 0.05, 
     "max_capillary_pressure" : 1e7
