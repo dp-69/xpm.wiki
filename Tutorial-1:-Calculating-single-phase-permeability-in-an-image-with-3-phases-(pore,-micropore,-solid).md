@@ -30,7 +30,6 @@ micropores=1
 ```json
  "darcy": [
     { "value": 1, "poro": 0.419, "perm": 9.861493}
-
   ],
 ```
 
@@ -40,7 +39,7 @@ micropores=1
     "decomposition": [4, 3, 2]
   },
 ```
-5. The last section is where we set the display settings, save settings, and invasion percolation settings. As we are only calculating absolute permeability we want to display pressure and turn invasion percolation and occupancy images off. Capillary pressure and relative permeability sw step are not used in single phase calculations, but are mandatory in the input file and can be ignored in this case. 
+5. The last section is where we set the display settings. Here we want to display pressure. 
 ```json
 "report" : {
     "display" : "pressure"
