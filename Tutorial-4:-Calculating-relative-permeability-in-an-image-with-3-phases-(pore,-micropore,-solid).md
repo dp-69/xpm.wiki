@@ -1,7 +1,7 @@
 In Tutorial 4 we show how to run xpm in multi phase mode to calculate relative permeability on an image with 3 phases (pore, micropore, and solid). 
 <img width="486" alt="Screenshot 2024-07-15 at 12 01 04" src="https://github.com/user-attachments/assets/e8694cbd-0e0e-4cb5-a618-7b4a046122ce">
 
-1. Navigate to the xpm image directory [YOUR_RELATIVE_PATH]/xpm/build/Release/bin/images on your system. Here we must first uncompress the image we will use in this tutorial `tar -xf Est_3phase250cubed4micron.tar.gz`. We can also view the image characteristics with `cat Est_3phase250cubed4micron.txt`. It is very important to note that in this image the pores (voids) are labelled with the value 0. The image is also an 8-bit raw format. These are mandatory in all xpm runs and all images must conform to this standard. Furthermore, we note that there are only 3 unique values in the image corresponding to the values of pore, micropore, and solid. The image must not contain any other values. 
+1. Navigate to the xpm image directory [YOUR_RELATIVE_PATH]/xpm/build/Release/bin/files/images on your system. Here we must first uncompress the image we will use in this tutorial `tar -xf Est_3phase250cubed4micron.tar.gz`. We can also view the image characteristics with `cat Est_3phase250cubed4micron.txt`. It is very important to note that in this image the pores (voids) are labelled with the value 0. The image is also an 8-bit raw format. These are mandatory in all xpm runs and all images must conform to this standard. Furthermore, we note that there are only 3 unique values in the image corresponding to the values of pore, micropore, and solid. The image must not contain any other values. 
 
 ```
 Size: 250 250 250
@@ -11,7 +11,7 @@ solid=2
 micropores=1
 ```
 
-1. Navigate to the xpm tutorial 4 directory ` cd [YOUR RELATIVE PATH]/xpm/build/Release/bin/tutorials/tutorial4` on your system. Here you will see a file called config_tutorial4.json. This is the config file we will use for running this simulation. 
+1. Navigate to the xpm tutorial 4 directory ` cd [YOUR RELATIVE PATH]/xpm/build/Release/bin/files/tutorials/tutorial4` on your system. Here you will see a file called config_tutorial4.json. This is the config file we will use for running this simulation. 
 
 2. Open the config file in your favourite text editor. `vi config_tutorial4.json`. The first section "image" is information about the image including where the image is located, its size, resolution, and value of the pores (voids) and solid phases. The path to the image is relative to the xpm executable. 
 ```json
@@ -106,7 +106,7 @@ calculations to define the step between simulation points. Here they are set wit
 
 7. Save any changes you have made `ESC :wq`
 
-8. Navigate to the location of the xpm executable and run xpm as an administrator. `./xpm tutorials/tutorial4/config_tutorial4.json`. You will see that first it runs pnextract, followed by the multi-scale permeability solver:
+8. Navigate to the location of the xpm executable and run xpm as an administrator. `./xpm files/tutorials/tutorial4/config_tutorial4.json`. You will see that first it runs pnextract, followed by the multi-scale permeability solver:
 ```
 =========== pnextract end ===========
 
