@@ -2,7 +2,7 @@ In this tutorial we will consider an image of carbonate rock that is segmented i
 
 <img width="523" alt="Screenshot 2024-07-15 at 12 01 32" src="https://github.com/user-attachments/assets/0838caa3-117c-452c-9170-9525c7cdfc5c">
 
-1. Navigate to the xpm image directory /xpm/build/Release/bin/images on your system. Here we must first uncompress the image we will use in this tutorial `tar -xf Est_5phase250cubed4micron.tar.gz`. We can also view the image characteristics with `cat Est_5phase250cubed4micron.txt` on linux or `type Est_5phase250cubed4micron.txt` on windows cmd. It is very important to note that in this image the pores (voids) are labelled with the value 0. The image is also an 8-bit raw format. These are mandatory in all xpm runs and all images must conform to this standard. Furthermore, we note that there are only 5 unique values in the image corresponding to the values of pore, 3 phases of micropore, and solid. The image must not contain any other values. 
+1. Navigate to the xpm image directory /xpm/build/Release/bin/files/images on your system. Here we must first uncompress the image we will use in this tutorial `tar -xf Est_5phase250cubed4micron.tar.gz`. We can also view the image characteristics with `cat Est_5phase250cubed4micron.txt` on linux or `type Est_5phase250cubed4micron.txt` on windows cmd. It is very important to note that in this image the pores (voids) are labelled with the value 0. The image is also an 8-bit raw format. These are mandatory in all xpm runs and all images must conform to this standard. Furthermore, we note that there are only 5 unique values in the image corresponding to the values of pore, 3 phases of micropore, and solid. The image must not contain any other values. 
 
 ```
 Size: 250 250 250
@@ -12,7 +12,7 @@ solid=4
 micropores=1-3
 ```
 
-1. Navigate to the xpm tutorial 2 directory ` cd [YOUR RELATIVE PATH]/xpm/build/Release/bin/tutorials/tutorial2` on your system. Here you will see a file called config_tutorial2.json. This is the config file we will use for running this simulation. 
+1. Navigate to the xpm tutorial 2 directory ` cd [YOUR RELATIVE PATH]/xpm/build/Release/bin/files/tutorials/tutorial2` on your system. Here you will see a file called config_tutorial2.json. This is the config file we will use for running this simulation. 
 
 2. Open the config file in your favourite text editor. `vi config_tutorial2.json` on linux or `notepad config_tutorial2.json` in windows cmd. The first section "image" is information about the image including where the image is located, its size, resolution, and value of the pores (voids) and solid phases. The path to the image is relative to the json config file. 
 ```json
@@ -52,7 +52,7 @@ micropores=1-3
 
 6. Save any changes you have made `ESC :wq` in linux or save and quit in windows. 
 
-7. Navigate to the location of the xpm executable and run xpm as an administrator. `./xpm tutorials/tutorial2/config_tutorial2.json` in linux or `xpm tutorials/tutorial2/config_tutorial2.json`in windows. You will see that first it runs PNM extract, followed by the multi-scale permeability solver:
+7. Navigate to the location of the xpm executable and run xpm as an administrator. `./xpm files/tutorials/tutorial2/config_tutorial2.json` in linux or `xpm files/tutorials/tutorial2/config_tutorial2.json` in windows. You will see that first it runs PNM extract, followed by the multi-scale permeability solver:
 ```
 network
   nodes: 1,539
