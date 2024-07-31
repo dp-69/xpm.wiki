@@ -11,7 +11,7 @@ solid=2
 micropores=1
 ```
 
-1. Navigate to the xpm directory ` cd [YOUR RELATIVE PATH]/xpm/build/Release/bin/tutorials/tutorial1` on your system. Here you will see a file called config_tutorial1.json. This is the config file we will use for running this simulation. 
+1. Navigate to the xpm directory ` cd [YOUR RELATIVE PATH]/xpm/build/Release/bin/files/tutorials/tutorial1` on your system. Here you will see a file called config_tutorial1.json. This is the config file we will use for running this simulation. 
 
 2. Open the config file in your favourite text editor. `vi config_tutorial1.json` in linux or `notepad config_tutorial1.json` in windows. The first section "image" is information about the image including where the image is located, its size, resolution, and value of the pores (voids) and solid phases. The path to the image is relative to the json config file. 
 ```json
@@ -49,7 +49,7 @@ micropores=1
 
 6. Save any changes you have made `ESC :wq` in linux or just save and quit in notepad. 
 
-7. Navigate to the location of the xpm executable and run xpm as an administrator. `./xpm tutorials/tutorial1/config_tutorial1.json` in linux or `xpm tutorials/tutorial1/config_tutorial1.json` in windows. You will see that first it runs PNM extract, followed by the multi-scale permeability solver:
+7. Navigate to the location of the xpm executable and run xpm as an administrator. `./xpm files/tutorials/tutorial1/config_tutorial1.json` in linux or `xpm files/tutorials/tutorial1/config_tutorial1.json` in windows. You will see that first it runs PNM extract, followed by the multi-scale permeability solver:
 ```
 =========== pnextract end ===========
 network
