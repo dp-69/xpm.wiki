@@ -5,7 +5,7 @@ In tutorial 5 we will use three high resolution (fully-resolved) images of the m
 
 (A-C) Three fully resolved images of carbonate microporosity at varying porosity at a resolution of 32nm. (D) Micron scale image of carbonate rock at a resolution of 4 microns with solid (white), three under-resolved microporous phases (grey), and pore (invisible).
 
-1. The first step is to calculate the porosity, permeability and relative permeability of the microporous phase using three high-resolution images of the microporosity. Navigate to the xpm image directory [YOUR_RELATIVE_PATH]/xpm/build/Release/bin/images on your system. Here we must first uncompress the images we will use in this tutorial `tar -xf Est_5phase250cubed4micron.tar.gz` and `tar -xf Est_Nano.tar.gz`, `tar -xf Est_Nano_Erode.tar.gz`, `tar -xf Est_Nano_Dilate.tar.gz`. We can also view the image characteristics with `cat Est_5phase250cubed4micron.txt` and `cat Est_Nano.txt`. It is very important to note that in all of these images the pores (voids) are labelled with the value 0. The images are also an 8-bit raw format. These are mandatory in all xpm runs and all images must conform to this standard. Furthermore, we note that in the nano images there are only 2 unique values in the image corresponding to the values of pore and solid. In the 5 phase image there are only 5 unique values in the image corresponding to the values of pore, 3 phases of micro, and solid. The image must not contain any other values. 
+1. The first step is to calculate the porosity, permeability and relative permeability of the microporous phase using three high-resolution images of the microporosity. Navigate to the xpm image directory [YOUR_RELATIVE_PATH]/xpm/build/Release/bin/files/images on your system. Here we must first uncompress the images we will use in this tutorial `tar -xf Est_5phase250cubed4micron.tar.gz` and `tar -xf Est_Nano.tar.gz`, `tar -xf Est_Nano_Erode.tar.gz`, `tar -xf Est_Nano_Dilate.tar.gz`. We can also view the image characteristics with `cat Est_5phase250cubed4micron.txt` and `cat Est_Nano.txt`. It is very important to note that in all of these images the pores (voids) are labelled with the value 0. The images are also an 8-bit raw format. These are mandatory in all xpm runs and all images must conform to this standard. Furthermore, we note that in the nano images there are only 2 unique values in the image corresponding to the values of pore and solid. In the 5 phase image there are only 5 unique values in the image corresponding to the values of pore, 3 phases of micro, and solid. The image must not contain any other values. 
 
 ```
 cat Est_5phase250cubed4micron.txt
@@ -23,7 +23,7 @@ pore=0
 solid=1
 ```
 
-1. Navigate to the xpm directory ` cd [YOUR RELATIVE PATH]/xpm/build/Release/bin/tutorials/tutorial5` on your system. Here you will see three file called config_tutorial5_nano1.json, config_tutorial5_nano2.json, and config_tutorial5_nano3.json. These are the config files we will use for running the nano scale simulations. 
+1. Navigate to the xpm directory ` cd [YOUR RELATIVE PATH]/xpm/build/Release/bin/files/tutorials/tutorial5` on your system. Here you will see three file called config_tutorial5_nano1.json, config_tutorial5_nano2.json, and config_tutorial5_nano3.json. These are the config files we will use for running the nano scale simulations. 
 
 2. Open the first config file in your favourite text editor. `vi config_tutorial5_nano1.json`. The first section "image" is information about the image including where the image is located, its size, resolution, and value of the pores (voids) and solid phases. The path to the image is relative to the json config file. 
 ```json
@@ -62,7 +62,7 @@ solid=1
 
 5. Save any changes you have made `ESC :wq`. Then repeat steps 2-5 for the other two nano config files.
 
-6. Navigate to the location of the xpm executable and run xpm as an administrator with the flag -G to write the output to a file. `./xpm -G tutorials/tutorial5/config_tutorial5_nano1.json`. In this case it will only run pnextract as there is no microporous phase. Repeat for the other two nano config files. 
+6. Navigate to the location of the xpm executable and run xpm as an administrator with the flag -G to write the output to a file. `./xpm -G files/tutorials/tutorial5/config_tutorial5_nano1.json`. In this case it will only run pnextract as there is no microporous phase. Repeat for the other two nano config files. 
 
 <img width="1283" alt="Screenshot 2024-07-17 at 10 53 48" src="https://github.com/user-attachments/assets/67dabd69-a3e6-4c08-bd71-f942aabb5513">
 
@@ -408,7 +408,7 @@ The pressure rendered in the pore-networks and the corresponding relative permea
 }
 ```
 
-11. Save the output `ESC + :wq` and run xpm from the xpm base directory `./xpm tutorials/tutorial5/config_tutorial5_micro.json`. xpm will then extract the macro network using pnextract and then compute the total poro, perm, and rel perm using xpm.
+11. Save the output `ESC + :wq` and run xpm from the xpm base directory `./xpm files/tutorials/tutorial5/config_tutorial5_micro.json`. xpm will then extract the macro network using pnextract and then compute the total poro, perm, and rel perm using xpm.
 
 ```
 =========== pnextract end ===========
