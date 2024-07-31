@@ -5,7 +5,7 @@ In this tutorial we will use a high resolution (fully-resolved) image of the mic
 
 (A) Fully resolved microporosity of carbonate rock at a resolution of 32nm. (B) Micron scale image of carbonate rock at a resolution of 4 microns with solid (white), under-resolved microporosity(grey), and pore (invisible).
 
-1. The first step is to calculate the porosity and permeability of the microporous phase using a high-resolution  image of the microporosity. Navigate to the xpm image directory /xpm/build/Release/bin/images on your system. Here we must first uncompress the images we will use in this tutorial `tar -xf Est_3phase250cubed4micron.tar.gz` and `tar -xf Est_Nano.raw.tar.gz`. We can also view the image characteristics with `cat Est_3phase250cubed4micron.txt` and `cat Est_Nano.txt` in linux or the `type` command if using windows. It is very important to note that in both of these images the pores (voids) are labelled with the value 0. The images are also an 8-bit raw format. These are mandatory in all xpm runs and all images must conform to this standard. Furthermore, we note that in the nano image there are only 2 unique values in the image corresponding to the values of pore and solid. In the 3 phase image there are only 3 unique values in the image corresponding to the values of pore, micro, and solid.The image must not contain any other values. 
+1. The first step is to calculate the porosity and permeability of the microporous phase using a high-resolution  image of the microporosity. Navigate to the xpm image directory /xpm/build/Release/bin/files/images on your system. Here we must first uncompress the images we will use in this tutorial `tar -xf Est_3phase250cubed4micron.tar.gz` and `tar -xf Est_Nano.raw.tar.gz`. We can also view the image characteristics with `cat Est_3phase250cubed4micron.txt` and `cat Est_Nano.txt` in linux or the `type` command if using windows. It is very important to note that in both of these images the pores (voids) are labelled with the value 0. The images are also an 8-bit raw format. These are mandatory in all xpm runs and all images must conform to this standard. Furthermore, we note that in the nano image there are only 2 unique values in the image corresponding to the values of pore and solid. In the 3 phase image there are only 3 unique values in the image corresponding to the values of pore, micro, and solid.The image must not contain any other values. 
 
 ```
 cat Est_3phase250cubed4micron.txt
@@ -23,7 +23,7 @@ pore=0
 solid=1
 ```
 
-1. Navigate to the xpm directory ` cd [YOUR RELATIVE PATH]/xpm/build/Release/bin/tutorials/tutorial3` on your system. Here you will see a file called config_tutorial3_nano.json. This is the config file we will use for running the first simulation. 
+1. Navigate to the xpm directory ` cd [YOUR RELATIVE PATH]/xpm/build/Release/bin/files/tutorials/tutorial3` on your system. Here you will see a file called config_tutorial3_nano.json. This is the config file we will use for running the first simulation. 
 
 2. Open the config file in your favourite text editor. `vi config_tutorial3_nano.json`. The first section "image" is information about the image including where the image is located, its size, resolution, and value of the pores (voids) and solid phases. The path to the image is relative to the json config file. 
 ```json
@@ -55,7 +55,7 @@ solid=1
 
 5. Save any changes you have made `ESC :wq`
 
-6. Navigate to the location of the xpm executable and run xpm as an administrator with the flag -G to write the output to a file. `./xpm -G tutorials/tutorial3/config_tutorial3_nano.json`. In this case it will only run pnextract as there is no microporous phase.
+6. Navigate to the location of the xpm executable and run xpm as an administrator with the flag -G to write the output to a file. `./xpm -G files/tutorials/tutorial3/config_tutorial3_nano.json`. In this case it will only run pnextract as there is no microporous phase.
 
 <img width="617" alt="Screenshot 2024-07-15 at 12 14 30" src="https://github.com/user-attachments/assets/ce470e50-f26d-464c-af0a-ab7189a7ff7e">
 
@@ -101,7 +101,7 @@ The pressure rendered in the pore-network run without the -G flag (gui enabled).
 }
 ```
 
-11. Save the output `ESC + :wq` and run xpm from the xpm base directory `./xpm tutorials/tutorial3/config_tutorial3_micro.json`. xpm will then extract the macro network using pnextract and then compute the total poro and perm using xpm.
+11. Save the output `ESC + :wq` and run xpm from the xpm base directory `./xpm files/tutorials/tutorial3/config_tutorial3_micro.json`. xpm will then extract the macro network using pnextract and then compute the total poro and perm using xpm.
 
 ```
 =========== pnextract end ===========
