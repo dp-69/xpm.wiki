@@ -42,7 +42,7 @@ micropores=1-3
     "decomposition": [4, 3, 2]
   },
 ```
-5. The last section is where we set the display settings. As we are calculating absolute permeability on an image with multiple phases of microporosity we want to display either pressure or phases. Capillary pressure and relative permeability sw step are not used in single phase calculations, but are mandatory in the input file and can be ignored in this case. 
+5. The last section is where we set the display settings. As we are calculating absolute permeability on an image with multiple phases of microporosity we want to display either pressure or phases. If phases is used then permeability will not be calculated. Capillary pressure and relative permeability sw step are not used in single phase calculations, but are mandatory in the input file and can be ignored in this case. 
 ```json
   "report" : {
     "display" : "pressure"
